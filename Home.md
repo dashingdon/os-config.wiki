@@ -1,6 +1,6 @@
 Welcome to the openbox-config wiki!
 
-# How to setup `unstable` debian edition [ cutting edge ] 
+# How to setup `unstable` debian edition
 1. Download debian daily mini.iso from [link](https://d-i.debian.org/daily-images/amd64/daily/netboot/)
 2. Install using `advanced mode` and select `unstable` edition
     - Deselect `ALL` desktop environments
@@ -23,6 +23,7 @@ Welcome to the openbox-config wiki!
 ## `openbox` and related packages
 1. `sudo apt install openbox obconf lightdm nitrogen tint2 dmenu menu lxappearance synaptic gnome-backgrounds mate-backgrounds xorg terminator pcmanfm gsimplecal chromium pasystray ncdu nm-tray flameshot git`
 2. mkdir `Downloads` and `projects`
+3. create `~/.config/openbox/autostart.sh`
 
 ## `obmenu-generator` Repository [Link](https://github.com/trizen/obmenu-generator)
 1. `cd ~/projects`
