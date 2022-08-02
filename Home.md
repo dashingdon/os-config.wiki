@@ -20,12 +20,14 @@ Welcome to the openbox-config wiki!
 
 # installation 
 
-## `openbox` and related packages
+## - `openbox` and related packages
 1. `sudo apt install openbox obconf lightdm nitrogen tint2 dmenu menu lxappearance synaptic gnome-backgrounds mate-backgrounds xorg terminator pcmanfm gsimplecal chromium pasystray ncdu nm-tray flameshot git`
 2. mkdir `Downloads` and `projects`
 3. create `~/.config/openbox/autostart.sh`
 
-## `obmenu-generator` Repository [Link](https://github.com/trizen/obmenu-generator)
+## - `obmenu-generator` 
+
+Repository [Link](https://github.com/trizen/obmenu-generator)
 1. `cd ~/projects`
 2. `git clone https://github.com/trizen/obmenu-generator.git`
 3. `cd ~/projects/obmenu-generator`
