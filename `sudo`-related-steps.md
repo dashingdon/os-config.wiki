@@ -7,5 +7,3 @@
 1. `sudo visudo`
 2. `username  ALL=(ALL) ALL` #replace username with your userid
 3. `exit`
-
-### test
