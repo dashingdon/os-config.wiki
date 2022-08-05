@@ -6,7 +6,7 @@ Welcome to the openbox-config wiki!
     - Deselect `ALL` desktop environments
 3. reboot the latest install and log in at command line
 
-## Step by step guide with screenshots
+## Step by step installation guide (in virtualbox) with screenshots 
 
 ![image](https://user-images.githubusercontent.com/15974333/183000409-8ab89720-0e50-4516-8ccd-a7cb399c44de.png)
 
@@ -111,6 +111,22 @@ Select `Yes` above
 ![image](https://user-images.githubusercontent.com/15974333/183003689-4a6d7358-ef8d-453a-8ac9-62bbe11a1d17.png)
 
 ![image](https://user-images.githubusercontent.com/15974333/183003902-b5d56821-2c74-4901-a223-0770bb34ce9b.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004025-dd4cfaa0-a6d7-4f28-a601-47784c57655c.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004084-297fca24-f0e7-43bf-80a3-06992504a7e0.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004104-d8dec4cc-f596-4577-824c-6e34699e0fa2.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004130-0707402a-0532-45ae-b17f-577d6054b94e.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004178-0159f7c0-b821-4869-8e7e-e2f65d6727b9.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004271-aba28e61-e342-4e9f-8ed9-792007e0f11e.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183004310-ef6b04b8-da43-4633-9ea2-edfa19cdaca0.png)
+Reboot
+![image](https://user-images.githubusercontent.com/15974333/183004519-fb47bbf1-833d-415d-8d29-746dd1921218.png)
 
 
 
