@@ -128,12 +128,6 @@ Select `Yes` above
 Reboot
 ![image](https://user-images.githubusercontent.com/15974333/183004519-fb47bbf1-833d-415d-8d29-746dd1921218.png)
 
-
-
-
-
-
-
 # `sudo` issues
 
 ## - `sudo` not found
@@ -151,7 +145,13 @@ Reboot
 2. `username  ALL=(ALL) NOPASSWD:ALL` #replace username with your userid
 3. `exit`
 
-# installation 
+# setup steps 
+
+## manual steps
+1. `cd $HOME`
+2. create `mkdir projects`
+3. `sudo apt install git` #install git to download initial setup repo
+4. `git clone https://github.com/dashingdon/os-config.git` #currently set to private. needs login
 
 ## - `openbox` and related packages
 1. `sudo apt install openbox obconf lightdm nitrogen tint2 dmenu menu lxappearance synaptic gnome-backgrounds mate-backgrounds xorg terminator pcmanfm gsimplecal chromium pasystray ncdu nm-tray flameshot git`
