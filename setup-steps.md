@@ -1,4 +1,3 @@
-# setup steps 
 
 ## manual steps
 1. `cd $HOME`
