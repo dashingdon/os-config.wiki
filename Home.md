@@ -146,6 +146,11 @@ Reboot
 2. `username  ALL=(ALL) ALL` #replace username with your userid
 3. `exit`
 
+## - sudo `passwordless` operation for the user
+1. `sudo visudo`
+2. `username  ALL=(ALL) NOPASSWD:ALL` #replace username with your userid
+3. `exit`
+
 # installation 
 
 ## - `openbox` and related packages
