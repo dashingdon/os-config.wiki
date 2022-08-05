@@ -54,6 +54,22 @@ Welcome to the openbox-config wiki!
 
 ![image](https://user-images.githubusercontent.com/15974333/183001857-577ad959-6ff7-44ba-b6f3-f2d92803eba0.png)
 
+![image](https://user-images.githubusercontent.com/15974333/183002004-a8712a13-6f8e-4b80-a076-a6f7f0000d98.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002051-7844dff5-6015-4b6b-8626-81c3ec0b7fcd.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002077-749be39e-e2b8-48f8-aaf8-5840863b4de4.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002139-04fb7cde-98cc-4287-9c6e-fc665e524a66.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002191-1d4b8842-7bda-426b-ba14-e3c87bcd4993.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002266-b8d1d028-0f85-47a9-8984-4d2aed0d5202.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002301-5cd91833-14c7-45ec-b3e2-d75edb408f99.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183002340-63d435e4-0aff-41bd-80c1-e0352abdcb1d.png)
+
 
 
 
