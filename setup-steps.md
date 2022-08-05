@@ -2,8 +2,10 @@
 ## - manual steps
 1. `cd $HOME`
 2. create `mkdir projects`
-3. `sudo apt install git openbox lightdm terminator xorg`
-4. 'sudo apt -y install dkms build-essential' # for virtualbox only and install virtualbox guest additions manually
+3. `sudo apt install git openbox lightdm terminator xorg dkms build-essential`
+4. 'lsblk' # to find virtualbox guest addition cd
+5. `sudo mount /dev/sr0 /media/cdrom0` manually mount the cd drive to install virtualbox guest additions
+6. // TOD GITHUB SETUP FOR PRIVATE REPO //
 5. `git clone https://github.com/dashingdon/os-config.git` #currently set to private. needs login
 
 ## - `openbox` and related packages
