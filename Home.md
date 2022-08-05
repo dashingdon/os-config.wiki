@@ -92,6 +92,26 @@ Welcome to the openbox-config wiki!
 Select `Yes` above
 ![image](https://user-images.githubusercontent.com/15974333/183002777-1743e642-5180-4c30-9c58-cdddd1c687bd.png)
 
+![image](https://user-images.githubusercontent.com/15974333/183003150-85359495-7d2c-494b-86a1-5d94c4848bbf.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003199-6e61c085-98af-4dea-82be-5901885950e1.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003366-ef9fcd9d-5b7c-4e8b-937e-3c62dad06736.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003401-0d25cd75-5ab1-41ad-bfc5-b0819bd6881e.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003442-dc10f855-2f09-496d-9add-a02924588788.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003500-cfb884b2-d483-44a1-9a31-9f3bfd796ed6.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003559-adb8ac9b-54c9-49b2-83ca-b1662cc64fc1.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003606-a16bc1ed-d58d-46c2-a2d4-d891186aee55.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003689-4a6d7358-ef8d-453a-8ac9-62bbe11a1d17.png)
+
+![image](https://user-images.githubusercontent.com/15974333/183003902-b5d56821-2c74-4901-a223-0770bb34ce9b.png)
+
 
 
 
