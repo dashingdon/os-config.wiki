@@ -155,7 +155,7 @@ Reboot
 5. `git clone https://github.com/dashingdon/os-config.git`
 
 ## - `openbox` and related packages
-1. `sudo apt install openbox obconf lightdm nitrogen tint2 dmenu menu lxappearance synaptic gnome-backgrounds mate-backgrounds xorg terminator pcmanfm gsimplecal chromium pasystray ncdu nm-tray flameshot git`
+1. `sudo apt install openbox obconf lightdm nitrogen tint2 suckless-tools lxappearance synaptic gnome-backgrounds mate-backgrounds xorg terminator pcmanfm gsimplecal chromium pasystray ncdu nm-tray flameshot git xfce4-settings xfce4-power-manager build-essential`
 2. mkdir `Downloads` and `projects`
 3. create `~/.config/openbox/autostart.sh`
 
