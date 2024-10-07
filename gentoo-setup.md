@@ -1,3 +1,6 @@
+
+## gentoo setup
+
 ```
 #!/bin/sh
 
@@ -18,8 +21,26 @@ test -L /dev/shm && rm /dev/shm && mkdir /dev/shm
 mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
 
 chroot /mnt/gentoo /bin/bash
+
+```
+## switch and set chroot to local
+```
+#!/bin/sh
+
 source /etc/profile
 export PS1="(chroot) ${PS1}"
 
 mount /dev/sda1  /boot
+```
+
+## reboot
+
+```
+#!/bin/sh
+
+exit
+cd
+umount -l /mnt/gentoo/dev{/shm,/pts,}
+umount -R /mnt/gentoo
+
 ```
