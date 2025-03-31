@@ -705,17 +705,30 @@ sadmin ALL=(ALL:ALL) ALL
 
   ```
   
-  ## preparing for a bootloader
-  `mount /dev/sda1 /boot`
-  
-  - create EFI directory in the boot folder
-
-  for nvme
-
+  ## installation
   ```
+  mkdir -p /mnt/gentoo/efi
   mount /dev/nvme0n1p3 /mnt/gentoo
+  swapon /dev/nvme0n1p2
+  mount /dev/nvme0n1p1 /mnt/gentoo/boot
   cd /mnt/gentoo
-  mount /dev/nvme0n1p1 /mnt/gentoo/boot/EFI
+  lsblk
+  ```
+  - mount filesystem and chroot
+    - link
+
+  ## grub install  
+  ```
+  emerge --ask --verbose sys-boot/grub
+  exit chroot
+  umount /mnt/gentoo/boot
+  mount /dev/nvme0n1p1 /mnt/gentoo/efi
+  chroot
+  grub-install --target=x86_64-efi --efi-directory=/efi
+  exit chroot
+  umount /mnt/gentoo/efi
+  mount /dev/nvme0n1p1 /mnt/gentoo/boot  
+  grub-mkconfig -o /boot/grub/grub.cfg
   ```
 
   - mount filesystem and chroot
@@ -727,12 +740,6 @@ sadmin ALL=(ALL:ALL) ALL
   /dev/sda2   none         swap    sw                   0 0
   /dev/sda3   /            xfs    defaults,noatime              0 1
   ```
-
-  ## grub
-  - `emerge --ask --verbose sys-boot/grub`
-  - `grub-install --target=x86_64-efi --efi-directory=/boot/EFI`  
-  - `grub-mkconfig -o /boot/grub/grub.cfg`
-
 
 # source _[credits]_
 - https://www.tecmint.com/gentoo-linux-installation-guide/
