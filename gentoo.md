@@ -707,6 +707,17 @@ sadmin ALL=(ALL:ALL) ALL
   
   ## preparing for a bootloader
   `mount /dev/sda1 /boot`
+  
+  - create EFI directory in the boot folder
+
+  for nvme
+
+  ```
+  mount /dev/nvme0n1p3 /mnt/gentoo
+  mount /dev/nvme0n1p1 /mnt/gentoo/boot/EFI
+  ```
+
+  - mount filesystem and chroot
 
   ## fstab
   ```
@@ -717,7 +728,7 @@ sadmin ALL=(ALL:ALL) ALL
 
   ## grub
   - `emerge --ask --verbose sys-boot/grub`
-  - `grub-install --target=x86_64-efi --efi-directory=/boot/efi`  
+  - `grub-install --target=x86_64-efi --efi-directory=/boot/EFI`  
   - `grub-mkconfig -o /boot/grub/grub.cfg`
 
 
