@@ -714,10 +714,12 @@ sadmin ALL=(ALL:ALL) ALL
 
   ```
   mount /dev/nvme0n1p3 /mnt/gentoo
+  cd /mnt/gentoo
   mount /dev/nvme0n1p1 /mnt/gentoo/boot/EFI
   ```
 
   - mount filesystem and chroot
+    - link
 
   ## fstab
   ```
