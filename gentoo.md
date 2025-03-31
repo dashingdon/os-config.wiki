@@ -706,33 +706,36 @@ sadmin ALL=(ALL:ALL) ALL
   ```
   
   ## installation
+  
+  - nano /etc/portage/package.use/package.use 
   ```
-  mkdir -p /mnt/gentoo/efi
+  sys-kernel/installkernel dracut grub efistub systemd-boot
+  sys-apps/systemd boot
+  sys-apps/fwupd nvme synaptics uefi gnutls
+
+  ``` 
+  - map drives
+  ```
   mount /dev/nvme0n1p3 /mnt/gentoo
   swapon /dev/nvme0n1p2
   mount /dev/nvme0n1p1 /mnt/gentoo/boot
   cd /mnt/gentoo
   lsblk
   ```
-  - mount filesystem and chroot
+  - mount runtime filesystem and chroot
     - link
 
   ## grub install  
   ```
-  emerge --ask --verbose sys-boot/grub
-  exit chroot
-  umount /mnt/gentoo/boot
-  mount /dev/nvme0n1p1 /mnt/gentoo/efi
-  chroot
-  grub-install --target=x86_64-efi --efi-directory=/efi
-  exit chroot
-  umount /mnt/gentoo/efi
-  mount /dev/nvme0n1p1 /mnt/gentoo/boot  
+  emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
+  grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
   grub-mkconfig -o /boot/grub/grub.cfg
+  uefi-mkconfig
+  bootctl update
   ```
 
-  - mount filesystem and chroot
-    - link
+  - enable service
+  `systemctl enable kernel-bootcfg-boot-successful`
 
   ## fstab
   ```
