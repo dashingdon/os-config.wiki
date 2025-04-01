@@ -538,6 +538,8 @@ systemctl enable NetworkManager
 systemd-machine-id-setup
 #systemd-firstboot --prompt
 systemctl preset-all --preset-mode=enable-only
+timedatectl
+systemctl enable systemd-timesyncd
 ```
 
 ## 23. Configure /etc/hosts File
