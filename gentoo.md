@@ -1,6 +1,7 @@
 # installation
 
 ## 1. Download Gentoo and Boot ISO Image
+
 To kickstart this guide, head over to the [Gentoo Download page](https://www.gentoo.org/downloads/) and grab the last released LiveGUI ISO image.
 
 With the Live image downloaded, reach out for your USB drive and use a tool such as Rufus to make a bootable medium from the ISO images or [use popular USB creator tools](https://www.tecmint.com/linux-bootable-usb-creators/) to create a bootable USB medium from an ISO file.
@@ -18,17 +19,18 @@ Finally, the Live GUI screen will come into view.
 ![image](https://github.com/user-attachments/assets/80d924fb-4388-4183-bf3f-993eeda695dc)
 
 ## 2. Configure Networking in Gentoo
+
 If your system is already plugged into a network running a DHCP server using an Ethernet card, chances are that automatic network configuration has been set.
 
 In this case, the active network interface has acquired a valid IP address from the DHCP server. If that’s the case, you’ll be able to run [common network commands](https://www.tecmint.com/linux-networking-commands/) such as [ping](https://www.tecmint.com/ping-command/), [ip](https://www.tecmint.com/ip-command-examples/), [ifconfig](https://www.tecmint.com/ifconfig-command-examples/), and [ssh](https://www.tecmint.com/ssh-command-usage/) to mention a few.
 
 In our case, the system has automatically acquired an IP address from the network via DHCP. To get started with working on the command line, switch to the root user.
 
-`sudo su` 
+`sudo su`
 
 To check the IP address, we will run the command:
 
-`ip addr` 
+`ip addr`
 
 From the output, you can see that the active interface (enp0s3) has obtained the IP 192.168.2.110 with a /24 CIDR.
 
@@ -36,7 +38,7 @@ From the output, you can see that the active interface (enp0s3) has obtained the
 
 You can check for internet connectivity using the ping command as follows.
 
-`ping -c 4 google.com` 
+`ping -c 4 google.com`
 
 From the output, you can see that we get a positive reply from Google’s DNS.
 
@@ -57,13 +59,15 @@ You can configure your hard drive with either MBR for BIOS (Legacy Boot) configu
 In this guide, we will opt to create disk partitions with MBR for BIOS configuration.
 
 Here is the disk partition layout.
+
 ```
-/dev/sda1	1G	boot 
+/dev/sda1	1G	boot
 /dev/sda2 	4G	swap space
 /dev/sda3	37G	Root partition
 ```
 
 ### Create Boot Partition
+
 To create the boot partition, type 'n' for the new partition. Then type 'p' to select the primary partition. Next, type 1 to specify the partition number. Alternatively, you can press ENTER since this is automatically selected for you. Hit ENTER when prompted for the First Sector.
 
 Next, specify the disk size by prepending it with a (+) sign followed by the numeric size followed by 'G' for Gigabytes. You will get a confirmation that a new Linux partition has been created with the disk size specified.
@@ -81,6 +85,7 @@ NOTE: You can view all the partition types by typing 'L'.
 ![image](https://github.com/user-attachments/assets/e6c47863-1f36-445b-b81e-5e467b7db35a)
 
 ### Create Root Partition
+
 For the root partition, specify the partition number as '3' or simply press ENTER to accept the default number (3), define the disk size (in this case +37G), and hit ENTER.
 
 ![image](https://github.com/user-attachments/assets/cf17b257-1631-41be-8d62-9b78d5202c8b)
@@ -116,9 +121,10 @@ Lastly, format the root partition as an EXT4 filesystem.
 ![image](https://github.com/user-attachments/assets/f32071ec-0fd8-4c2c-aceb-bce9a998d491)
 
 ## 4. Mount the Root Partition
+
 The next step is to mount the root partition. But first, let’s create a mount point for the partition.
 
-`mkdir --parents /mnt/gentoo` 
+`mkdir --parents /mnt/gentoo`
 
 The --parents option creates parent directories. Next, mount the partition using the command as shown.
 
@@ -139,8 +145,9 @@ If the date displayed is more than a few minutes off than what is expected, upda
 The command will rectify any existing time skew found. When you run the command again, you will notice that the time skew will be about 0.01 of a second which is a very slim difference that is not likely to impact any system processes or operations.
 
 ![image](https://github.com/user-attachments/assets/acf31c1f-8fe0-4f05-87ec-7cfebf68a064)
- 
+
 ## 6. Download and Extract Gentoo Stage 3 Tarball File
+
 A stage 3 tarball in Gentoo is simply an archive that ships with a profile-specific minimal Gentoo environment.
 
 Downloading and decompressing the tarball file yields crucial system-wide directories such as /usr, /etc, /dev, /bin, /lib, /proc, /var, and many others which provide an almost complete functional system.
@@ -204,6 +211,7 @@ Once extracted, you will see additional system directories as shown.
 ![image](https://github.com/user-attachments/assets/1edfcf25-eed3-44ad-8bde-c7c046b0a51a)
 
 ## 7. Configure Gentoo Installation
+
 The make.conf file contains system variables that determine how the system runs. Portage references this file and determines runtime behavior based on the values specified.
 
 You can optimize the system by making a few adjustments to the file. To access the file, use the [nano command-line editor](https://www.tecmint.com/learn-nano-text-editor-in-linux/).
@@ -219,6 +227,7 @@ These are already defined as shown below.
 For maximum performance, you need to optimize these flags for each application separately.
 
 ## 8. Selecting Gentoo Mirrors
+
 It’s recommended to select a fast mirror to necessitate a faster download of the Gentoo source code. The most convenient approach is to browse the Gentoo mirror list and search for a mirror (or mirrors) closest to the system’s physical location.
 
 A tool called mirrorselect provides a user-friendly and intuitive text interface to help you quickly select your preferred mirror. To launch it, run the following command, which will append the selected mirror to the make.conf file.
@@ -234,6 +243,7 @@ For now, the default values will work just fine so we won’t make any changes. 
 Scroll up and down using the arrow keys and hit ENTER on your preferred mirror.
 
 ## 9. Configure Gentoo Ebuild Repository
+
 Equally important is to configure the Gentoo ebuild repository, which is defined in the /etc/portage/repos.conf/gentoo.conf configuration file that contains sync information responsible for updating the package repository or set of ebuild and related files that ship with information portage required to download and install packages.
 
 So first, create the repos.conf file using[ the mkdir command](https://www.tecmint.com/mkdir-command-examples/).
@@ -245,6 +255,7 @@ Next, copy the Gentoo repository configuration file provided by Gentoo to the ju
 `cp /mnt/gentoo/usr/share/portage/config/repos.conf /mnt/gentoo/etc/portage/repos.conf/gentoo.conf`
 
 ## 10. Copy DNS Information
+
 Before entering the new environment, you must copy the DNS information specified in the /etc/resolv.conf file. This is a DNF resolver file that translates domain names to IP addresses by [querying the Domain Name Server (DNS)](https://www.tecmint.com/dig-command-examples/).
 
 Copying this file is crucial to ensure networking works upon entering a new environment.
@@ -252,6 +263,7 @@ Copying this file is crucial to ensure networking works upon entering a new envi
 `cp --dereference /etc/resolv.conf /mnt/gentoo/etc/`
 
 ## 11. Mounting File Systems
+
 In the next step, we will switch to the new Gentoo environment. Before we do so, we need to make the following filesystems available: /proc, /sys, /run, and /dev.
 
 So, run the following commands to mount the filesystems
@@ -261,20 +273,26 @@ For /proc
 `mount --types proc /proc /mnt/gentoo/proc`
 
 For /sys
+
 ```
 mount --rbind /sys /mnt/gentoo/sys
 mount --make-rslave /mnt/gentoo/sys
 ```
+
 For /dev
+
 ```
 mount --rbind /dev /mnt/gentoo/dev
 mount --make-rslave /mnt/gentoo/dev
 ```
+
 For /run
+
 ```
 mount --bind /run /mnt/gentoo/run
 mount --make-slave /mnt/gentoo/run
 ```
+
 The --make-rslave flag is required for systemd support later in the installation.
 
 ![image](https://github.com/user-attachments/assets/f24b8986-7a4f-461b-abaa-20086c496508)
@@ -287,6 +305,7 @@ mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
 ```
 
 ## 12. Switching to New Gentoo Installation Environment
+
 With all partitions mounted and initialized, and the base environment installed, it is time to switch to the new Gentoo installation environment. We are going to achieve this by chrooting into it.
 
 This implies that the session will change its root from the current installation environment (Usually a bootable USB drive or CD) to the installation system that includes the just created and mounted partitions.
@@ -304,6 +323,7 @@ chroot /mnt/gentoo /bin/bash
 source /etc/profile
 export PS1="(chroot) ${PS1}"
 ```
+
 ![image](https://github.com/user-attachments/assets/b06edadc-93b2-477d-ba69-c449f40e058c)
 
 With the new environment in place, the next step is to mount the correct partition for the bootloader. For the BIOS/Legacy system that we created, we will mount the first partition, `/dev/sda1` to the `/boot` mount point.
@@ -311,6 +331,7 @@ With the new environment in place, the next step is to mount the correct partiti
 `mount /dev/sda1  /boot`
 
 ## 13. Installing a Gentoo ebuild Repository Snapshot
+
 Moving on, you need to install a snapshot of the Gentoo ebuild repository. This contains a set of files that inform portage about the available software titles, the profiles a systems administrator can select, etc.
 
 To do so, invoke the emerge-webrsync command as shown.
@@ -324,11 +345,12 @@ The command fetches the latest snapshot from one of Gentoo’s mirrors and insta
 `emerge --sync`
 
 ## 14. Reading News Items
+
 News items provide a way of pushing critical messages to users via the ebuild repository. Sometimes, you might encounter a message on the terminal as shown.
 
-* IMPORTANT: 1 news item needs reading for repository 'gentoo'.
-* Use eselect news to read news items.
-The eselect utility allows the users to read these critical messages from a common management interface for system administration.
+- IMPORTANT: 1 news item needs reading for repository 'gentoo'.
+- Use eselect news to read news items.
+  The eselect utility allows the users to read these critical messages from a common management interface for system administration.
 
 To list news items, run the command:
 
@@ -349,6 +371,7 @@ For more command-line options for the news reader, run the command
 `man news.eselect`
 
 ## 15. Selecting Gentoo Profile
+
 A profile is a foundation for any Gentoo system. It specifies a range of package versions to be used as well as default values for important variables such as CFLAGS. These settings are constantly maintained by Gentoo’s Portage developers.
 
 To get a list of available profiles, run the command:
@@ -362,6 +385,7 @@ Once you’ve viewed the available profiles for the amd64 architecture, select t
 `eselect profile set 10`
 
 ## 16. Configure Gentoo Timezone
+
 The next step is to configure time zones, which are usually stored in the `/usr/share/zoneinfo` directory. You can use the [ls command](https://www.tecmint.com/ls-command-in-linux/) to have a glance at all the time zones as shown.
 
 `ls /usr/share/zoneinfo`
@@ -373,6 +397,7 @@ To set the timezone (for systemd systems), create a symbolic link of your prefer
 Your system’s date and time should be in sync with the preferred timezone.
 
 ## 17. Configure Gentoo Locales
+
 Next up is the configuration of locales, which specify the language that you will use to interact with the system and also time and date formats. They are case-sensitive and should be represented as they are.
 
 Supported system locales must be defined in the `/etc/locale.gen` file.
@@ -380,10 +405,12 @@ Supported system locales must be defined in the `/etc/locale.gen` file.
 `nano /etc/locale.gen`
 
 To specify locales, add your preferred locale. Below are the locales for US English with UTF-8 format.
+
 ```
 en_US ISO-8859-1
 en_US.UTF-8 UTF-8
 ```
+
 Save and exit, then generate the locales.
 
 `locale-gen`
@@ -417,6 +444,7 @@ sys-kernel/gentoo-kernel ~amd64
 sys-kernel/gentoo-sources ~amd64
 
 ```
+
 <details>
 <summary> kernel sources </summary>
 
@@ -449,15 +477,19 @@ Copy the compiled image to `/boot`.
 NOTE: The folder `x86_64` exists on an Intel 64bit machine. Just use `ls arch/` (without the quotes) to see the folder name.
 
 Now, if you wish(it is most likely that you need it) to install an initramfs:
+
 ```
 emerge genkernel
 genkernel --install initramfs
 ```
+
 Or, you can use genkernel to compile the kernel for you:
+
 ```
 emerge genkernel
 genkernel all
 ```
+
 Finally check if you have the kernel image as well as the `initramfs` installed:
 
 `ls /boot`
@@ -482,6 +514,7 @@ To set the kernel as the active one, run the following command. This also create
 cd /etc/init.d
 ln -s net.lo net.eth0
 ```
+
 ## 20. Setup the root Password
 
 `passwd`
@@ -497,13 +530,16 @@ Therefore, open the `/etc/fstab` file using the nano editor.
 `sudo nano /etc/fstab`
 
 Add the following entries to specify the partitions, mount point, and filesystem types.
+
 ```
 /dev/sda1  /boot     ext4 	defaults		0 2
 /dev/sda2  none      swap   sw            		0 0
 /dev/sda3  /         ext4	defaults,noatime       0 1
 /dev/cdrom  /mnt/cdrom   auto  noauto,user         0 0
 ```
+
 Save the changes and exit the file.
+
 </details>
 
 Alternate way
@@ -534,6 +570,7 @@ systemctl enable NetworkManager
 ```
 
 ## 22.2 systemd configuration
+
 ```
 systemd-machine-id-setup
 #systemd-firstboot --prompt
@@ -551,20 +588,23 @@ Setting up a `hostname` is not enough. You need to configure the `/etc/hosts` fi
 Add the following lines.
 
 This defines the current system and must be set
-127.0.0.1     localhost
-  
+127.0.0.1 localhost
+
 Optional definition of other systems on the network
-192.168.0.99  gentoo
+192.168.0.99 gentoo
 
 ## 24. Install Additional Services
 
 Some additional services will come in handy when installed, these include `mlocate` used for updating the locate database, `chrony` for automatically synching system date and time, `dhcpcd` for automatic IP addressing, and `cronie` for automating cron jobs.
 
 To install them run:
+
 ```
 emerge -pavuDN sys-apps/plocate net-misc/chrony sys-process/cronie xterm nm-applet micro kitty dev-vcs/git app-crypt/gnupg app-admin/sudo app-text/tree app-portage/eix gentoolkit app-admin/eclean-kernel xorg-server lightdm x11-misc/xclip xprop i3 i3status
 ```
+
 Then enable the services to run on system boot, including SSH.
+
 ```
 systemctl enable cronie
 systemctl enable sshd
@@ -578,6 +618,7 @@ install grub and os-prober:
 `emerge -pavuDU sys-boot/grub os-prober`
 
 Create and edit configuration:
+
 ```
 grub-mkconfig -o /boot/grub/grub.cfg
 nano /boot/grub/grub.cfg
@@ -588,6 +629,7 @@ Finally install grub on MBR:
 `grub-install /dev/sda`
 
 ## 25.1 install necessary packages
+
 - ` emerge -pavuDU xterm nm-applet`
 - Run `libtool --finish /usr/lib64`
 
@@ -603,6 +645,7 @@ cd
 umount -l /mnt/gentoo/dev{/shm,/pts,}
 umount -R /mnt/gentoo
 ```
+
 Then reboot the system.
 
 `reboot`
@@ -612,6 +655,7 @@ Upon rebooting, you will find the following GRUB menu. Hit ENTER to continue.
 ![image](https://github.com/user-attachments/assets/9b190af5-6700-40e0-8b5b-72397e797331)
 
 ## 27. Create user account
+
 ```
 useradd -m -G users,wheel,audio,video,usb -s /bin/bash sadmin # username sadmin
 passwd sadmin # this command is used to set the password for the user
@@ -622,139 +666,154 @@ sadmin ALL=(ALL:ALL) ALL
 
 ```
 
-
 # EFI Install
-  ## Creating the EFI System Partition (ESP)
-  ```
-  Command (m for help):n
-  Partition number (1-128, default 1): 1
-  First sector (2048-1953525134, default 2048):
-  Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-1953525134, default 1953523711): +1G
- 
-  Created a new partition 1 of type 'Linux filesystem' and of size 1 GiB.
-  Partition #1 contains a vfat signature.
 
-  Do you want to remove the signature? [Y]es/[N]o: Y
-  The signature will be removed by a write command.
-  
-  Command (m for help):t
-  Selected partition 1
-  Partition type or alias (type L to list all): 1
-  Changed type of partition 'Linux filesystem' to 'EFI System'.
-  
-  filesystem
-  mkfs.vfat -F 32 /dev/sda1
-  ```
-  ## Creating the swap partition
-  ```
-  Command (m for help):n
-  Partition number (2-128, default 2): 
-  First sector (2099200-1953525134, default 2099200): 
-  Last sector, +/-sectors or +/-size{K,M,G,T,P} (2099200-1953525134, default 1953523711): +4G
- 
-  Created a new partition 2 of type 'Linux filesystem' and of size 4 GiB.
+## Creating the EFI System Partition (ESP)
 
-  Command (m for help):t
-  Partition number (1,2, default 2): 2
-  Partition type or alias (type L to list all): 19
- 
-  Changed type of partition 'Linux filesystem' to 'Linux swap'.
-  
-  filesystem enable swap
-  mkswap /dev/sda2
-  swapon /dev/sda2
-  ```
-  ## Creating the root partition
-  ```
-  Command (m for help):n
-  Partition number (3-128, default 3): 3
-  First sector (10487808-1953525134, default 10487808):
-  Last sector, +/-sectors or +/-size{K,M,G,T,P} (10487808-1953525134, default 1953523711):
+```
+Command (m for help):n
+Partition number (1-128, default 1): 1
+First sector (2048-1953525134, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-1953525134, default 1953523711): +1G
 
-  Created a new partition 3 of type 'Linux filesystem' and of size 926.5 GiB..
+Created a new partition 1 of type 'Linux filesystem' and of size 1 GiB.
+Partition #1 contains a vfat signature.
 
-  Command(m for help):t
-  Partition number (1-3, default 3): 3
-  Partition type or alias (type L to list all): 23
+Do you want to remove the signature? [Y]es/[N]o: Y
+The signature will be removed by a write command.
 
-  Changed type of partition 'Linux filesystem' to 'Linux root (x86-64)'
-  
-  filesystem
-  mkfs.ext4 /dev/sda3
-  ```
-  ## review the layout and save
-  ```
-  Command (m for help):p
-  Disk /dev/sda: 931.51 GiB, 1000204886016 bytes, 1953525168 sectors
-  Disk model: HGST HTS721010A9
-  Units: sectors of 1 * 512 = 512 bytes
-  Sector size (logical/physical): 512 bytes / 4096 bytes
-  I/O size (minimum/optimal): 4096 bytes / 4096 bytes
-  Disklabel type: gpt
-  Disk identifier: 3E56EE74-0571-462B-A992-9872E3855D75
+Command (m for help):t
+Selected partition 1
+Partition type or alias (type L to list all): 1
+Changed type of partition 'Linux filesystem' to 'EFI System'.
 
-  Device        Start        End    Sectors   Size Type
-  /dev/sda1      2048    2099199    2097152     1G EFI System
-  /dev/sda2   2099200   10487807    8388608     4G Linux swap
-  /dev/sda3  10487808 1953523711 1943035904 926.5G Linux root (x86-64)
+filesystem
+mkfs.vfat -F 32 /dev/sda1
+```
 
-  Filesystem/RAID signature on partition 1 will be wiped.
+## Creating the swap partition
 
-  Command (m for help):w
-  The partition table has been altered.
-  Calling ioctl() to re-read partition table.
-  Syncing disks.
+```
+Command (m for help):n
+Partition number (2-128, default 2):
+First sector (2099200-1953525134, default 2099200):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2099200-1953525134, default 1953523711): +4G
 
-  ```
-  
-  ## installation
-  
-  - nano /etc/portage/package.use/package.use 
-  ```
-  sys-kernel/installkernel dracut grub efistub systemd-boot
-  sys-apps/systemd boot
-  sys-apps/fwupd nvme synaptics uefi gnutls
+Created a new partition 2 of type 'Linux filesystem' and of size 4 GiB.
 
-  ``` 
-  - map drives
-  ```
-  mount /dev/nvme0n1p3 /mnt/gentoo
-  swapon /dev/nvme0n1p2
-  mount /dev/nvme0n1p1 /mnt/gentoo/boot
-  cd /mnt/gentoo
-  lsblk
-  ```
-  - mount runtime filesystem and chroot
-    - link
+Command (m for help):t
+Partition number (1,2, default 2): 2
+Partition type or alias (type L to list all): 19
 
-  ## grub install  
-  ```
-  emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
-  grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
-  grub-mkconfig -o /boot/grub/grub.cfg
-  uefi-mkconfig
-  bootctl update
-  ```
+Changed type of partition 'Linux filesystem' to 'Linux swap'.
 
-  - enable service
+filesystem enable swap
+mkswap /dev/sda2
+swapon /dev/sda2
+```
+
+## Creating the root partition
+
+```
+Command (m for help):n
+Partition number (3-128, default 3): 3
+First sector (10487808-1953525134, default 10487808):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (10487808-1953525134, default 1953523711):
+
+Created a new partition 3 of type 'Linux filesystem' and of size 926.5 GiB..
+
+Command(m for help):t
+Partition number (1-3, default 3): 3
+Partition type or alias (type L to list all): 23
+
+Changed type of partition 'Linux filesystem' to 'Linux root (x86-64)'
+
+filesystem
+mkfs.ext4 /dev/sda3
+```
+
+## review the layout and save
+
+```
+Command (m for help):p
+Disk /dev/sda: 931.51 GiB, 1000204886016 bytes, 1953525168 sectors
+Disk model: HGST HTS721010A9
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: gpt
+Disk identifier: 3E56EE74-0571-462B-A992-9872E3855D75
+
+Device        Start        End    Sectors   Size Type
+/dev/sda1      2048    2099199    2097152     1G EFI System
+/dev/sda2   2099200   10487807    8388608     4G Linux swap
+/dev/sda3  10487808 1953523711 1943035904 926.5G Linux root (x86-64)
+
+Filesystem/RAID signature on partition 1 will be wiped.
+
+Command (m for help):w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+```
+
+## installation
+
+- nano /etc/portage/package.use/package.use
+
+```
+sys-kernel/installkernel dracut grub efistub systemd-boot
+sys-apps/systemd boot
+sys-apps/fwupd nvme synaptics uefi gnutls
+
+```
+
+- map drives
+
+```
+mount /dev/nvme0n1p3 /mnt/gentoo
+swapon /dev/nvme0n1p2
+mount /dev/nvme0n1p1 /mnt/gentoo/boot
+cd /mnt/gentoo
+lsblk
+```
+
+- mount runtime filesystem and chroot
+  - link
+
+## grub install
+
+```
+emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
+grub-mkconfig -o /boot/grub/grub.cfg
+uefi-mkconfig
+bootctl update
+```
+
+- enable service
   `systemctl enable kernel-bootcfg-boot-successful`
 
-  ## fstab
-  ```
-  /dev/sda1   /boot        vfat    defaults     0 2
-  /dev/sda2   none         swap    sw                   0 0
-  /dev/sda3   /            xfs    defaults,noatime              0 1
-  ```
+## fstab
+
+```
+/dev/sda1   /boot        vfat    defaults     0 2
+/dev/sda2   none         swap    sw                   0 0
+/dev/sda3   /            xfs    defaults,noatime              0 1
+```
 
 # source _[credits]_
+
 - https://www.tecmint.com/gentoo-linux-installation-guide/
 - https://www.tecmint.com/gentoo-linux-installation-guide-part-2/
 - https://www.unixmen.com/a-beginners-guide-to-install-gentoo/
 - https://gist.github.com/andrewward2001/bfe2f296d6486d2d4892c6de5587db1b
 
 # packages
+
 ```
-emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \ 
+emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
              kde-plasma/plasma-meta kitty app-admin/sudo app-text/tree \
              app-portage/eix sys-firmware/intel-microcode ncdu inxi \
              gentoolkit app-admin/eclean-kernel sys-apps/usbutils nfs-utils \
@@ -762,65 +821,72 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 ```
 
 # learnings
+
 - no network. check service `systemctl status dhcpcd.service` and probe using `dhcpcd eth0`
 - `/etc/resolve.conf` ==> gateway or DNS address (eg. `nameserver 192.168.1.1` )
 - create user after installing `plasma-meta` package. use `visudo` to grant permissions `sadmin ALL=(ALL) NOPASSWD:ALL`
 - add `dbus-run-session startplasma-wayland` to `~/.profile` for plasma autostart [link](https://phabricator.kde.org/D11478)
 - for wifi, set Security to `WPA/WPA2 Personal`
 - `xkbcommon: ERROR: couldn't find a Compose file for locale "C.UTF8" (mapped to "C.UTF8")`
-    - cat /etc/locale.gen
-    - add `en_US.UTF-8 UTF-8`
-    - `sudo locale-gen`
-    - `/etc/env.d/02locale`
-    - add `LC_ALL="en_US.UTF-8"` and `LANG="en_US.UTF-8"`
-    - `sudo env-update && source /etc/profile`
+  - cat /etc/locale.gen
+  - add `en_US.UTF-8 UTF-8`
+  - `sudo locale-gen`
+  - `/etc/env.d/02locale`
+  - add `LC_ALL="en_US.UTF-8"` and `LANG="en_US.UTF-8"`
+  - `sudo env-update && source /etc/profile`
 
 # commands
 
-|Description|command|
-|---|---|
-|sync repo|`emerge -sync`|
-|latest updates|`emerge --update --deep --newuse world`|
-|package cleanup|`emerge --depclean`|
-|package search|`emerge -p <package-name>`|
-|eix update|`sudo eix-update`|
-|USE Flags info|`quse -Dve <flag>`|
-|package info|`equery u <package name>`|
+| Description     | command                                 |
+| --------------- | --------------------------------------- |
+| sync repo       | `emerge -sync`                          |
+| latest updates  | `emerge --update --deep --newuse world` |
+| package cleanup | `emerge --depclean`                     |
+| package search  | `emerge -p <package-name>`              |
+| eix update      | `sudo eix-update`                       |
+| USE Flags info  | `quse -Dve <flag>`                      |
+| package info    | `equery u <package name>`               |
 
 # config files
-- for masked packages 
-    - `/etc/portage/package.accept_keywords` 
-    - create `nano 99-global`
-    - ```
-       app-editors/micro ~amd64
-       app-shells/zoxide ~amd64
+
+- for masked packages
+
+  - `/etc/portage/package.accept_keywords`
+  - create `nano 99-global`
+  - ```
+     app-editors/micro ~amd64
+     app-shells/zoxide ~amd64
+    ```
 
 - disable wallet
-    - `/home/sadmin/.config/kwalletrc`
-      ```
-        [Wallet]
-        Enabled=false
 
-- polkit rule 
-     - `/etc/polkit-1/rules.d`
-        ```
-        polkit.addAdminRule(function(action, subject){
-	    return ["unix-group:wheel"];
-        });
-        ```
-- package.use 
-     - `/etc/portage/package.use/package.use`
-        ```
-        # use flags. use one file 
-        app-misc/fastfetch ddcutil
-        ```
+  - `/home/sadmin/.config/kwalletrc`
+    ```
+      [Wallet]
+      Enabled=false
+    ```
+
+- polkit rule
+  - `/etc/polkit-1/rules.d`
+    ```
+    polkit.addAdminRule(function(action, subject){
+    return ["unix-group:wheel"];
+    });
+    ```
+- package.use
+  - `/etc/portage/package.use/package.use`
+    ```
+    # use flags. use one file
+    app-misc/fastfetch ddcutil
+    ```
 
 # kernel upgrade
+
 - `sudo emerge --sync`
 - `emerge --ask --update --deep --with-bdeps=y --newuse sys-kernel/gentoo-sources`
 - copy `current kernel` config file to the root(or any other) folder
-    - `sudo cp /usr/src/linux/.config $(uname -r).config`
-- Delete previous symlink and Set symlink to new kernel sources 
+  - `sudo cp /usr/src/linux/.config $(uname -r).config`
+- Delete previous symlink and Set symlink to new kernel sources
   ```
   sudo rm /usr/src/linux
   sudo ln -sf /usr/src/linux-latest-gentoo /usr/src/linux
@@ -848,19 +914,26 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 - `sudo grub-mkconfig -o /boot/grub/grub.cfg`
 - `sudo umount /boot`
 - `sudo reboot`
-  
+
   Make sure to reboot before cleaning any kernels.
+
   - `sudo eclean-kernel -n 1`
 
 # add custom repository
-- https://gpo.zugaina.org/ 
+
+- https://gpo.zugaina.org/
 - guru khoverlay tatsh-overlay zGentoo
 - `sudo eselect repository enable guru`
 - `sudo emaint sync -r guru`
 - `sudo emerge --ask dev-vcs/git app-eselect/eselect-repository`
 - check `sudo ls /var/db/repos/guru/`
 
+# add local repository (from github url)
+
+- `sudo eselect repository add <name> git <github_url.git>`
+
 # sound setup
+
 - package.use
   ```
   media-video/wireplumber system-service
@@ -878,134 +951,145 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
 # sddm auto login
 
-  - `sudo nano /etc/sddm.conf` create if doesn't exist and add below
-  ```
-  [Autologin]
-  User=linuxconfig
-  Session=plasma.desktop
-  ```
+- `sudo nano /etc/sddm.conf` create if doesn't exist and add below
 
-# nfs share (qnap) local mount 
-  - `cd /mnt`
-  - `sudo mkdir qmedia`
-  - `sudo mount -t nfs <nas-ip>:/storage/media /mnt/qmedia`
-  - add to `sudo micro /etc/fstab` 
-    ```
-    <nas-ip>:/storage/media 	/mnt/qmedia		nfs		rw,_netdev	0	0
-    ```
+```
+[Autologin]
+User=linuxconfig
+Session=plasma.desktop
+```
+
+# nfs share (qnap) local mount
+
+- `cd /mnt`
+- `sudo mkdir qmedia`
+- `sudo mount -t nfs <nas-ip>:/storage/media /mnt/qmedia`
+- add to `sudo micro /etc/fstab`
+  ```
+  <nas-ip>:/storage/media 	/mnt/qmedia		nfs		rw,_netdev	0	0
+  ```
 
 ### source
-  - https://wiki.gentoo.org/wiki/Nfs-utils
-  - https://forums.gentoo.org/viewtopic-t-359620-start-0.html
+
+- https://wiki.gentoo.org/wiki/Nfs-utils
+- https://forums.gentoo.org/viewtopic-t-359620-start-0.html
 
 # ebuild
-  - github trick for ebuild and example 
-  ```
-  EAPI=7
-  DESCRIPTION=""
-  HOMEPAGE=""
-  
-  LICENSE=""
-  SLOT="0"
-  KEYWORDS="*"
-  IUSE=""
 
-  DEPEND=""
-  RDEPEND="${DEPEND}"
+- github trick for ebuild and example
 
-  GITHUB_REPO=""
-  GITHUB_USER=""
-  GITHUB_TAG=""
-  SRC_URI="https://www.github.com/${GITHUB_USER}/${GITHUB_REPO}/tarball/${GITHUB_TAG} -> ${PN}--${GITHUB_TAG}.tar.gz"
+```
+EAPI=7
+DESCRIPTION=""
+HOMEPAGE=""
 
-  DOCS=( AUTHORS README NEWS ChangeLog )
+LICENSE=""
+SLOT="0"
+KEYWORDS="*"
+IUSE=""
 
-  src_unpack() {
-      unpack ${A}
-      mv "${WORKDIR}/${GITHUB_USER}--${GITHUB_REPO}"-??????? "${S}" || die
-  }
+DEPEND=""
+RDEPEND="${DEPEND}"
 
-  src_prepare() {
-      eautoreconf
-      export CFLAGS="${CFLAGS} -fPIC" 
-      default
-  }
+GITHUB_REPO=""
+GITHUB_USER=""
+GITHUB_TAG=""
+SRC_URI="https://www.github.com/${GITHUB_USER}/${GITHUB_REPO}/tarball/${GITHUB_TAG} -> ${PN}--${GITHUB_TAG}.tar.gz"
 
-  src_configure() {
-      cd ${S}
-      CFLAGS="${CFLAGS} -fPIC" 
-      ./configure --prefix=/usr || die
-  }
+DOCS=( AUTHORS README NEWS ChangeLog )
 
-  src_compile() {
-      emake -j1 || die
-  }
+src_unpack() {
+    unpack ${A}
+    mv "${WORKDIR}/${GITHUB_USER}--${GITHUB_REPO}"-??????? "${S}" || die
+}
 
-  src_install() {
-      make DESTDIR="$D" install || die "install failed"
-  }
+src_prepare() {
+    eautoreconf
+    export CFLAGS="${CFLAGS} -fPIC"
+    default
+}
 
-  ```
-  - `ebuild <buildfile-name>.ebuild digest`
-  - `ebuild <buildfile-name>.ebuild clean compile`
-  - `ebuild <buildfile-name>.ebuild clean install` install in temp dir
-  - `ebuild <buildfile-name>.ebuild clean merge`
+src_configure() {
+    cd ${S}
+    CFLAGS="${CFLAGS} -fPIC"
+    ./configure --prefix=/usr || die
+}
+
+src_compile() {
+    emake -j1 || die
+}
+
+src_install() {
+    make DESTDIR="$D" install || die "install failed"
+}
+
+```
+
+- `ebuild <buildfile-name>.ebuild digest`
+- `ebuild <buildfile-name>.ebuild clean compile`
+- `ebuild <buildfile-name>.ebuild clean install` install in temp dir
+- `ebuild <buildfile-name>.ebuild clean merge`
 
 ## building tdf
-  - `sudo usermod -a -G portage sadmin`
-  - `sudo mkdir -p /var/db/repos/dashtoo/{metadata,profiles}`
-  - `sudo micro profiles/repo_name`
-    - `dashtoo`
-  - `sudo micro metadata/layout.conf`
-      ```
-      masters = gentoo
-      auto-sync = false
-      ```
-  - `sudo micro /etc/portage/repos.conf/dashtoo.conf`
-      ```
-      [dashtoo]
-      location = /var/db/repos/dashtoo
-      ``` 
-  - `sudo mkdir -p app-misc/tdf`
-  - `sudo touch tdf-0.1.0.ebuild`
-     ```
-     EAPI=8
-     DESCRIPTION="A terminal-based PDF viewer."
-     HOMEPAGE="https://github.com/itsjunetime/tdf"
-     SRC_URI="https://github.com/itsjunetime/tdf/archive/refs/tags/v0.1.0.tar.gz"
 
-     LICENSE="MPL-2.0"
-     SLOT="0"
-     KEYWORDS="amd64 x86"
-     IUSE=""
+- `sudo usermod -a -G portage sadmin`
+- `sudo mkdir -p /var/db/repos/dashtoo/{metadata,profiles}`
+- `sudo micro profiles/repo_name`
+  - `dashtoo`
+- `sudo micro metadata/layout.conf`
+  ```
+  masters = gentoo
+  auto-sync = false
+  ```
+- `sudo micro /etc/portage/repos.conf/dashtoo.conf`
+  ```
+  [dashtoo]
+  location = /var/db/repos/dashtoo
+  ```
+- `sudo mkdir -p app-misc/tdf`
+- `sudo touch tdf-0.1.0.ebuild`
 
-     DEPEND="x11-libs/cairo app-text/poppler dev-lang/rust-bin"
-     RDEPEND="${DEPEND}"
+  ```
+  EAPI=8
+  DESCRIPTION="A terminal-based PDF viewer."
+  HOMEPAGE="https://github.com/itsjunetime/tdf"
+  SRC_URI="https://github.com/itsjunetime/tdf/archive/refs/tags/v0.1.0.tar.gz"
 
-     #DOCS=( LICENSE  README  CHANGELOG )
+  LICENSE="MPL-2.0"
+  SLOT="0"
+  KEYWORDS="amd64 x86"
+  IUSE=""
 
-     ```
-  - OR can use auto 
-    - install `app-portage/pycargoebuild`
-    - `git clone <repo>`
-    - `cd <repo>` and `sudo pycargoebuild ./` 
+  DEPEND="x11-libs/cairo app-text/poppler dev-lang/rust-bin"
+  RDEPEND="${DEPEND}"
 
+  #DOCS=( LICENSE  README  CHANGELOG )
+
+  ```
+
+- OR can use auto
+  - install `app-portage/pycargoebuild`
+  - `git clone <repo>`
+  - `cd <repo>` and `sudo pycargoebuild ./`
 
 ### source
-  - https://youtu.be/xUzjfyAZcq8
-  - https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds
+
+- https://youtu.be/xUzjfyAZcq8
+- https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds
 
 # cleanup
-  - sudo eclean-kernel -n 2
-  - eclean-dist -dp
-  - sudo emerge --depclean
+
+- sudo eclean-kernel -n 2
+- eclean-dist -dp
+- sudo emerge --depclean
 
 # chroot / fix installation
 
 ```
 mount /dev/sda3 /mnt/gentoo
-cd /mnt/gentoo 
+cd /mnt/gentoo
 ```
+
 <details>
 <summary>mount file system</summary>
 
@@ -1015,18 +1099,22 @@ cd /mnt/gentoo
 mount --rbind /sys /mnt/gentoo/sys
 mount --make-rslave /mnt/gentoo/sys
 ```
+
 ```
 mount --rbind /dev /mnt/gentoo/dev
 mount --make-rslave /mnt/gentoo/dev
 ```
+
 ```
 mount --bind /run /mnt/gentoo/run
 mount --make-slave /mnt/gentoo/run
 ```
+
 ```
 test -L /dev/shm && rm /dev/shm && mkdir /dev/shm
 mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
 ```
+
 </details>
 
 ```
@@ -1035,7 +1123,9 @@ source /etc/profile
 export PS1="(chroot) ${PS1}"
 
 ```
+
 before reboot
+
 ```
 exit
 cd
