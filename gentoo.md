@@ -128,7 +128,10 @@ The next step is to mount the root partition. But first, let’s create a mount 
 
 The --parents option creates parent directories. Next, mount the partition using the command as shown.
 
-`mount /dev/sda3 /mnt/gentoo`
+```
+mount /dev/sda3 /mnt/gentoo
+mount /dev/nvme0n1p3 /mnt/gentoo
+```
 
 ![image](https://github.com/user-attachments/assets/47d245ad-a925-41c6-88d5-67b9734bedb5)
 
@@ -328,7 +331,10 @@ export PS1="(chroot) ${PS1}"
 
 With the new environment in place, the next step is to mount the correct partition for the bootloader. For the BIOS/Legacy system that we created, we will mount the first partition, `/dev/sda1` to the `/boot` mount point.
 
-`mount /dev/sda1  /boot`
+```
+mount /dev/sda1  /boot
+mount /dev/nvme0n1p1 /boot
+```
 
 ## 13. Installing a Gentoo ebuild Repository Snapshot
 
@@ -421,7 +427,10 @@ Now reload the environment to persist the changes.
 
 ## 17.1 installing firmware
 
-`emerge -pavuDN sys-kernel/linux-firmware sys-firmware/intel-microcode`
+```
+emerge -pavuDN @world
+emerge -pavuDN sys-kernel/linux-firmware sys-firmware/intel-microcode
+```
 
 ## 18. Installing Kernel on Gentoo
 
@@ -429,11 +438,11 @@ Now reload the environment to persist the changes.
 # /etc/portage/package.use/installkernel
 sys-kernel/installkernel dracut grub
 
-emerge -a sys-kernel/installkernel
+emerge -pav sys-kernel/installkernel
 
-emerge -a sys-kernel/gentoo-kernel
+emerge -pav sys-kernel/gentoo-kernel
 # OR, for the bin kernel:
-emerge -a sys-kernel/gentoo-kernel-bin
+emerge -pav sys-kernel/gentoo-kernel-bin
 
 # /etc/portage/make.conf
 USE="dist-kernel"
@@ -510,10 +519,14 @@ To set the kernel as the active one, run the following command. This also create
 
 ## 19. Creating eth0 Symbolic Link
 
+<details>
+
 ```
 cd /etc/init.d
 ln -s net.lo net.eth0
 ```
+
+</details>
 
 ## 20. Setup the root Password
 
@@ -542,10 +555,12 @@ Save the changes and exit the file.
 
 </details>
 
-Alternate way
+#
 
 ```
-emerge -a sys-fs/genfstab
+# Alternate way
+
+emerge -pav sys-fs/genfstab
 genfstab -U / >> /etc/fstab
 cat /etc/fstab
 ```
@@ -563,7 +578,7 @@ To confirm the hostname set, run the hostname command
 ## 22.1 setup network manager
 
 ```
-emerge -pavuDN net-misc/dhcpcd net-misc/networkmanager
+emerge -pav net-misc/dhcpcd net-misc/networkmanager
 
 systemctl enable dhcpcd
 systemctl enable NetworkManager
@@ -572,14 +587,17 @@ systemctl enable NetworkManager
 ## 22.2 systemd configuration
 
 ```
+# systemd-firstboot --prompt
+
 systemd-machine-id-setup
-#systemd-firstboot --prompt
 systemctl preset-all --preset-mode=enable-only
 timedatectl
 systemctl enable systemd-timesyncd
 ```
 
 ## 23. Configure /etc/hosts File
+
+<details>
 
 Setting up a `hostname` is not enough. You need to configure the `/etc/hosts` file to enable hostname resolution.
 
@@ -593,14 +611,16 @@ This defines the current system and must be set
 Optional definition of other systems on the network
 192.168.0.99 gentoo
 
-## 24. Install Additional Services
+</details>
+
+## 24. Install Additional Services/essential tools
 
 Some additional services will come in handy when installed, these include `mlocate` used for updating the locate database, `chrony` for automatically synching system date and time, `dhcpcd` for automatic IP addressing, and `cronie` for automating cron jobs.
 
 To install them run:
 
 ```
-emerge -pavuDN sys-apps/plocate net-misc/chrony sys-process/cronie xterm nm-applet micro kitty dev-vcs/git app-crypt/gnupg app-admin/sudo app-text/tree app-portage/eix gentoolkit app-admin/eclean-kernel xorg-server lightdm x11-misc/xclip xprop i3 i3status
+emerge -pavuDN sys-apps/plocate net-misc/chrony sys-process/cronie xterm nm-applet micro kitty dev-vcs/git app-crypt/gnupg app-admin/sudo app-text/tree app-portage/eix gentoolkit app-admin/eclean-kernel xorg-server lightdm x11-misc/xclip xprop i3 i3status sys-boot/systemd-boot
 ```
 
 Then enable the services to run on system boot, including SSH.
@@ -613,24 +633,22 @@ systemctl enable chronyd.service
 
 ## 25. Install Bootloader
 
-install grub and os-prober:
-
-`emerge -pavuDU sys-boot/grub os-prober`
-
 Create and edit configuration:
 
 ```
+emerge -pav sys-boot/grub
 grub-mkconfig -o /boot/grub/grub.cfg
 nano /boot/grub/grub.cfg
+
+#Finally install grub on MBR:
+
+grub-install /dev/sda
 ```
 
-Finally install grub on MBR:
+for EFI systems, check grub install section uder EFI
 
-`grub-install /dev/sda`
+## 25.1 run fixes
 
-## 25.1 install necessary packages
-
-- ` emerge -pavuDU xterm nm-applet`
 - Run `libtool --finish /usr/lib64`
 
 ## 26. Rebooting the System
@@ -657,13 +675,15 @@ Upon rebooting, you will find the following GRUB menu. Hit ENTER to continue.
 ## 27. Create user account
 
 ```
-useradd -m -G users,wheel,audio,video,usb -s /bin/bash sadmin # username sadmin
-passwd sadmin # this command is used to set the password for the user
+# username sadmin
 
-emerge -a app-admin/sudo
+useradd -m -G users,wheel,audio,video,usb -s /bin/bash sadmin
+passwd sadmin
+
+emerge -pav app-admin/sudo
 sudo visudo # uncomment the line that says "%wheel ALL=(ALL:ALL) ALL" and add
-sadmin ALL=(ALL:ALL) ALL
-
+sadmin ALL=(ALL:ALL) ALL or
+sadmin ALL=(ALL) NOPASSWD:ALL
 ```
 
 # EFI Install
@@ -689,6 +709,7 @@ Changed type of partition 'Linux filesystem' to 'EFI System'.
 
 filesystem
 mkfs.vfat -F 32 /dev/sda1
+mkfs.vfat -F 32 /dev/nvme0n1p1
 ```
 
 ## Creating the swap partition
@@ -710,6 +731,9 @@ Changed type of partition 'Linux filesystem' to 'Linux swap'.
 filesystem enable swap
 mkswap /dev/sda2
 swapon /dev/sda2
+
+mkswap /dev/nvme0n1p2
+swapon /dev/nvme0n1p2
 ```
 
 ## Creating the root partition
@@ -730,6 +754,7 @@ Changed type of partition 'Linux filesystem' to 'Linux root (x86-64)'
 
 filesystem
 mkfs.ext4 /dev/sda3
+mkfs.ext4 /dev/nvme0n1p3
 ```
 
 ## review the layout and save
@@ -760,13 +785,16 @@ Syncing disks.
 
 ## installation
 
+- create EFI partition
+
+  - `mkdir -p /mnt/gentoo/boot/efi/EFI/gentoo`
+
 - nano /etc/portage/package.use/package.use
 
 ```
 sys-kernel/installkernel dracut grub efistub systemd-boot
 sys-apps/systemd boot
 sys-apps/fwupd nvme synaptics uefi gnutls
-
 ```
 
 - map drives
@@ -780,20 +808,22 @@ lsblk
 ```
 
 - mount runtime filesystem and chroot
-  - link
+  - Check chroot section
 
 ## grub install
 
 ```
 emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
-grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
+#grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
+
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=gentoo
 grub-mkconfig -o /boot/grub/grub.cfg
 uefi-mkconfig
 bootctl update
-```
 
-- enable service
-  `systemctl enable kernel-bootcfg-boot-successful`
+# enable service
+systemctl enable kernel-bootcfg-boot-successful
+```
 
 ## fstab
 
@@ -824,6 +854,7 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
 - no network. check service `systemctl status dhcpcd.service` and probe using `dhcpcd eth0`
 - `/etc/resolve.conf` ==> gateway or DNS address (eg. `nameserver 192.168.1.1` )
+- for network cli `sudo nmcli --ask dev wifi connect <SSID>`
 - create user after installing `plasma-meta` package. use `visudo` to grant permissions `sadmin ALL=(ALL) NOPASSWD:ALL`
 - add `dbus-run-session startplasma-wayland` to `~/.profile` for plasma autostart [link](https://phabricator.kde.org/D11478)
 - for wifi, set Security to `WPA/WPA2 Personal`
@@ -835,28 +866,38 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   - add `LC_ALL="en_US.UTF-8"` and `LANG="en_US.UTF-8"`
   - `sudo env-update && source /etc/profile`
 
+### Source
+
+- https://www.linuxfordevices.com/tutorials/ubuntu/connect-wifi-terminal-command-line
+
+#
+
 # commands
 
-| Description     | command                                 |
-| --------------- | --------------------------------------- |
-| sync repo       | `emerge -sync`                          |
-| latest updates  | `emerge --update --deep --newuse world` |
-| package cleanup | `emerge --depclean`                     |
-| package search  | `emerge -p <package-name>`              |
-| eix update      | `sudo eix-update`                       |
-| USE Flags info  | `quse -Dve <flag>`                      |
-| package info    | `equery u <package name>`               |
+| Description     | command                    |
+| --------------- | -------------------------- |
+| sync repo       | `emerge -sync`             |
+| latest updates  | `emerge -pavuDU @world`    |
+| package cleanup | `emerge --depclean`        |
+| package search  | `emerge -p <package-name>` |
+| eix update      | `sudo eix-update`          |
+| USE Flags info  | `quse -Dve <flag>`         |
+| package info    | `equery u <package name>`  |
+
+#
 
 # config files
 
+<details>
+<summary>portage config files and rules</summary>
 - for masked packages
 
-  - `/etc/portage/package.accept_keywords`
-  - create `nano 99-global`
-  - ```
-     app-editors/micro ~amd64
-     app-shells/zoxide ~amd64
-    ```
+- `/etc/portage/package.accept_keywords`
+- create `nano 99-global`
+- ```
+   app-editors/micro ~amd64
+   app-shells/zoxide ~amd64
+  ```
 
 - disable wallet
 
@@ -875,13 +916,16 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
     ```
 - package.use
   - `/etc/portage/package.use/package.use`
-    ```
-    # use flags. use one file
-    app-misc/fastfetch ddcutil
-    ```
+    `  # use flags. use one file
+app-misc/fastfetch ddcutil`
+    </details>
+
+#
 
 # kernel upgrade
 
+<details>
+<summary>Kernel Upgrade (manual)</summary>
 - `sudo emerge --sync`
 - `emerge --ask --update --deep --with-bdeps=y --newuse sys-kernel/gentoo-sources`
 - copy `current kernel` config file to the root(or any other) folder
@@ -915,9 +959,12 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 - `sudo umount /boot`
 - `sudo reboot`
 
-  Make sure to reboot before cleaning any kernels.
+Make sure to reboot before cleaning any kernels.
 
-  - `sudo eclean-kernel -n 1`
+- `sudo eclean-kernel -n 1`
+</details>
+
+#
 
 # add custom repository
 
@@ -978,6 +1025,9 @@ Session=plasma.desktop
 - https://forums.gentoo.org/viewtopic-t-359620-start-0.html
 
 # ebuild
+
+<details>
+<summary> ebuild Steps </summary>
 
 - github trick for ebuild and example
 
@@ -1080,23 +1130,41 @@ src_install() {
 - https://youtu.be/xUzjfyAZcq8
 - https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds
 
+</details>
+
+#
+
 # cleanup
 
 - sudo eclean-kernel -n 2
 - eclean-dist -dp
 - sudo emerge --depclean
 
-# chroot / fix installation
-
-```
-mount /dev/sda3 /mnt/gentoo
-cd /mnt/gentoo
-```
+# chroot / fix / file mounts
 
 <details>
 <summary>mount file system</summary>
 
-`mount --types proc /proc /mnt/gentoo/proc`
+```
+# for nvme drives
+
+mount /dev/nvme0n1p3 /mnt/gentoo
+swapon /dev/nvme0n1p2
+mount /dev/nvme0n1p1 /mnt/gentoo/boot
+
+# for sda drives
+
+mount /dev/sda3 /mnt/gentoo
+swapon /dev/sda2
+mount /dev/sda1 /mnt/gentoo/boot
+
+cd /mnt/gentoo
+lsblk
+```
+
+```
+mount --types proc /proc /mnt/gentoo/proc
+```
 
 ```
 mount --rbind /sys /mnt/gentoo/sys
@@ -1118,13 +1186,10 @@ test -L /dev/shm && rm /dev/shm && mkdir /dev/shm
 mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
 ```
 
-</details>
-
 ```
 chroot /mnt/gentoo /bin/bash
 source /etc/profile
 export PS1="(chroot) ${PS1}"
-
 ```
 
 before reboot
@@ -1135,3 +1200,5 @@ cd
 umount -l /mnt/gentoo/dev{/shm,/pts,}
 umount -R /mnt/gentoo
 ```
+
+</details>
