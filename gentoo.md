@@ -814,9 +814,13 @@ lsblk
 
 ```
 emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
-#grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
 
+# for sda drive
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
+
+# for nvme drives
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=gentoo
+
 grub-mkconfig -o /boot/grub/grub.cfg
 uefi-mkconfig
 bootctl update
@@ -824,6 +828,26 @@ bootctl update
 # enable service
 systemctl enable kernel-bootcfg-boot-successful
 ```
+
+OR
+
+<details>
+
+```
+emerge --deselect sys-kernel/gentoo-kernel-bin
+emerge --ask --depclean
+emerge --ask --verbose --depclean sys-kernel/gentoo-kernel-bin
+emerge --ask sys-kernel/gentoo-kernel-bin
+emerge --ask @module-rebuild
+mount /dev/nvme0n1p1 /boot/efi
+emerge sys-kernel/linux-firmware
+emerge --ask sys-kernel/gentoo-kernel-bin
+grub-install --efi-directory=/efi
+grub-mkconfig -o /boot/grub/grub.cfg
+
+```
+
+</details>
 
 ## fstab
 
@@ -839,6 +863,7 @@ systemctl enable kernel-bootcfg-boot-successful
 - https://www.tecmint.com/gentoo-linux-installation-guide-part-2/
 - https://www.unixmen.com/a-beginners-guide-to-install-gentoo/
 - https://gist.github.com/andrewward2001/bfe2f296d6486d2d4892c6de5587db1b
+- https://forums.gentoo.org/viewtopic-t-1172044-start-0.html
 
 # packages
 
