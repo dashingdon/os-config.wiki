@@ -561,7 +561,7 @@ Save the changes and exit the file.
 # Alternate way
 
 emerge -pav sys-fs/genfstab
-genfstab -U / >> /etc/fstab
+genfstab -L / >> /etc/fstab
 cat /etc/fstab
 ```
 
@@ -823,10 +823,10 @@ sys-apps/fwupd nvme synaptics uefi gnutls
 ```
 mount /dev/nvme0n1p3 /mnt/gentoo
 swapon /dev/nvme0n1p2
-mount /dev/nvme0n1p1 /mnt/gentoo/boot
+mount /dev/nvme0n1p4 /mnt/gentoo/boot
 
 mkdir -p /mnt/gentoo/boot/efi
-mount /dev/nvme0n1p4 /mnt/gentoo/boot/efi
+mount /dev/nvme0n1p1 /mnt/gentoo/boot/efi
 
 cd /mnt/gentoo
 lsblk
@@ -1198,9 +1198,14 @@ src_install() {
 ```
 # for nvme drives
 
+# partitions: efi / swap / root / boot [to be fixed with new installation: boot to be the second one]
+
 mount /dev/nvme0n1p3 /mnt/gentoo
 swapon /dev/nvme0n1p2
-mount /dev/nvme0n1p1 /mnt/gentoo/boot
+mount /dev/nvme0n1p4 /mnt/gentoo/boot
+
+mkdir -p /mnt/gentoo/boot/efi
+mount /dev/nvme0n1p1 /mnt/gentoo/boot/efi
 
 # for sda drives
 
