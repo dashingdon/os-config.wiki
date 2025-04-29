@@ -757,6 +757,27 @@ mkfs.ext4 /dev/sda3
 mkfs.ext4 /dev/nvme0n1p3
 ```
 
+## Creating the boot partition
+
+```
+Command (m for help):n
+Partition number (4-128, default 4): 4
+First sector (10487808-1953525134, default 10487808):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (10487808-1953525134, default 1953523711):
+
+Created a new partition 4 of type 'Linux filesystem' and of size 1.5 GiB..
+
+Command(m for help):t
+Partition number (1-4, default 4): 4
+Partition type or alias (type L to list all): 20
+
+Changed type of partition 'Linux filesystem' to 'Linux root (x86-64)'
+
+filesystem
+mkfs.ext4 /dev/sda4
+mkfs.ext4 /dev/nvme0n1p4
+```
+
 ## review the layout and save
 
 ```
@@ -787,7 +808,7 @@ Syncing disks.
 
 - create EFI partition
 
-  - `mkdir -p /mnt/gentoo/boot/efi/EFI/gentoo`
+  - `mkdir -p /mnt/gentoo/boot/efi`
 
 - nano /etc/portage/package.use/package.use
 
@@ -803,6 +824,10 @@ sys-apps/fwupd nvme synaptics uefi gnutls
 mount /dev/nvme0n1p3 /mnt/gentoo
 swapon /dev/nvme0n1p2
 mount /dev/nvme0n1p1 /mnt/gentoo/boot
+
+mkdir -p /mnt/gentoo/boot/efi
+mount /dev/nvme0n1p4 /mnt/gentoo/boot/efi
+
 cd /mnt/gentoo
 lsblk
 ```
