@@ -968,7 +968,14 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   - `/etc/portage/package.use/package.use`
     `  # use flags. use one file
 app-misc/fastfetch ddcutil`
-    </details>
+
+- exclude from @world and not to remove when performing --depclean
+  - `sudo emerge --deselect www-client/chromium`
+  - `mkdir -p /etc/portage/sets`
+  - `echo "www-client/chromium" >> /etc/portage/sets/manual-protected`
+  - `echo "@manual-protected" >> /var/lib/portage/world_sets`
+
+</details>
 
 #
 
