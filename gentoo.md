@@ -1197,6 +1197,36 @@ src_install() {
 - eclean-dist -dp
 - sudo emerge --depclean
 
+# hyprland / waybar
+
+## packages
+
+```
+sudo emerge -pav hyprshot hypridle swaync hyprpaper gentoolkit zstandard brighnessctl media-fonts/fontawesome net-wireless/bluez-tools blueman media-sound/pulseaudio-ctl media-sound/alsa-utils sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber 
+media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+```
+
+## installing 9999 package
+
+```
+- /etc/portage/package.accept_keywords/package.accept_keywords
+- =gui-apps/waybar-9999 **
+- sudo emerge -pav =gui-apps/waybar-9999
+```
+
+## conf files
+
+- `~/.config/xdg-desktop-portal/hyprland-portals.conf`
+```
+[preferred]
+default=hyprland;gtk
+
+```
+
+## sources
+- https://github.com/hyprwm/Hyprland/discussions/5867
+- https://github.com/mylinuxforwork/dotfiles/tree/main/dotfiles/.config
+
 # chroot / fix / file mounts
 
 <details>
