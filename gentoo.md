@@ -1203,7 +1203,7 @@ src_install() {
 
 ```
 sudo emerge -pav hyprshot hypridle swaync hyprpaper gentoolkit zstandard brighnessctl media-fonts/fontawesome net-wireless/bluez-tools blueman media-sound/pulseaudio-ctl media-sound/alsa-utils sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber 
-media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk gui-apps/swww gui-apps/nwg-bar gui-apps/nwg-look
 ```
 
 ## installing 9999 package
