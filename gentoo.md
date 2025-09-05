@@ -905,6 +905,17 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 - no network. check service `systemctl status dhcpcd.service` and probe using `dhcpcd eth0`
 - `/etc/resolve.conf` ==> gateway or DNS address (eg. `nameserver 192.168.1.1` )
 - for network cli `sudo nmcli --ask dev wifi connect <SSID>`
+- ```
+  `systemctl disable systemd-resolve.service` disable systemd-resolve if enabled
+
+  # fix portgage not connecting to internet but internt is active
+
+  sudo unlink /etc/resolv.conf
+  sudo ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf
+  ls -l /etc/resolv.conf
+  sudo reboot
+  ```
+
 - create user after installing `plasma-meta` package. use `visudo` to grant permissions `sadmin ALL=(ALL) NOPASSWD:ALL`
 - add `dbus-run-session startplasma-wayland` to `~/.profile` for plasma autostart [link](https://phabricator.kde.org/D11478)
 - for wifi, set Security to `WPA/WPA2 Personal`
@@ -965,6 +976,7 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
     });
     ```
 - package.use
+
   - `/etc/portage/package.use/package.use`
     `  # use flags. use one file
 app-misc/fastfetch ddcutil`
@@ -1202,8 +1214,7 @@ src_install() {
 ## packages
 
 ```
-sudo emerge -pav hyprshot hypridle swaync hyprpaper gentoolkit zstandard brighnessctl media-fonts/fontawesome net-wireless/bluez-tools blueman media-sound/pulseaudio-ctl media-sound/alsa-utils sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber 
-media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk gui-apps/swww gui-apps/nwg-bar gui-apps/nwg-look
+sudo emerge -pav hyprshot hypridle swaync hyprpaper gentoolkit zstandard brighnessctl media-fonts/fontawesome net-wireless/bluez-tools blueman media-sound/pulseaudio-ctl media-sound/alsa-utils sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk gui-apps/swww gui-apps/nwg-bar gui-apps/nwg-look
 ```
 
 ## installing 9999 package
@@ -1217,6 +1228,7 @@ media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyp
 ## conf files
 
 - `~/.config/xdg-desktop-portal/hyprland-portals.conf`
+
 ```
 [preferred]
 default=hyprland;gtk
@@ -1224,6 +1236,7 @@ default=hyprland;gtk
 ```
 
 ## sources
+
 - https://github.com/hyprwm/Hyprland/discussions/5867
 - https://github.com/mylinuxforwork/dotfiles/tree/main/dotfiles/.config
 
@@ -1293,4 +1306,39 @@ umount -l /mnt/gentoo/dev{/shm,/pts,}
 umount -R /mnt/gentoo
 ```
 
+</details>
+
+# new setup
+
+<details>
+<summary>setup</summary>
+
+- liveimage boot
+- connect wifi
+- `sudo su`
+- `passwd`
+- `lsblk`
+- `fdisk /dev/nvme0n1`
+- ```
+  # partitions
+
+  partition 1 => EFI (1G) => mkfs.vfat -F 32 /dev/nvme0n1p1
+  partition 2 => boot (2G) => mkfs.ext4 /dev/nvme0n1p2
+  partition 3 => swap (12G) => mkswap/swapon /dev/nvme0n1p3
+  partition 4 => / (remainig) => mkfs.ext4 /dev/nvme0n1p4
+  ```
+
+- ```
+  # mount partitions
+
+  mount /dev/nvme0n1p4 /mnt/gentoo
+  mount /dev/nvme0n1p2 /mnt/gentoo/boot
+  mkdir -p /mnt/gentoo/boot/efi
+  mount /dev/nvme0n1p1 /mnt/gentoo/boot/efi
+  swapon /dev/nvme0n1p3
+  ```
+
+- `lsblk`
+- go through the installation
+- `systemctl status sddm.service`
 </details>
