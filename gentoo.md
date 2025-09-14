@@ -1061,6 +1061,7 @@ sudo emaint sync -r repo_name
 - `sudo emerge -av sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber media-video/pipewire sys-firmware/sof-firmware`
 - services
   ```
+  systemctl --user disable --now pulseaudio.socket pulseaudio.service
   systemctl --user enable --now pipewire-pulse.socket wireplumber.service
   systemctl --user enable --now pipewire.service
   systemctl --user enable pipewire-pulse.service
