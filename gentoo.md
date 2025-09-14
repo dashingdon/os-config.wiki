@@ -1214,8 +1214,14 @@ src_install() {
 ## packages
 
 ```
-sudo emerge -pav hyprshot hypridle swaync hyprpaper gentoolkit zstandard brighnessctl media-fonts/fontawesome net-wireless/bluez-tools blueman media-sound/pulseaudio-ctl media-sound/alsa-utils sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk gui-apps/swww gui-apps/nwg-bar gui-apps/nwg-look
+sudo emerge -pav hyprshot hypridle swaync hyprpaper gentoolkit zstandard brighnessctl media-fonts/fontawesome net-wireless/bluez-tools blueman media-sound/pulseaudio-ctl media-sound/alsa-utils sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber media-video/pipewire sys-firmware/sof-firmware bluez-alsa xdg-desktop-portal-hyprland xdg-desktop-portal-gtk gui-apps/swww gui-apps/nwg-bar gui-apps/nwg-look qt6ct nwg-displays
 ```
+
+## misc setups
+- `nm-applet` enable `appindicator` use flag
+- `blueman-applet` => `systemctl status bluetooth.service`
+- vivaldi not appearing correctly => settings --> appearance --> `use native window`
+- hyprland cursors => nwg-look --> set cursor --> update hyprland config file
 
 ## installing 9999 package
 
