@@ -897,7 +897,7 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
              kde-plasma/plasma-meta kitty app-admin/sudo app-text/tree \
              app-portage/eix sys-firmware/intel-microcode ncdu inxi \
              gentoolkit app-admin/eclean-kernel sys-apps/usbutils nfs-utils \
-             app-portage/pycargoebuild x11-misc/xclip media-libs/openal
+             app-portage/pycargoebuild x11-misc/xclip media-libs/openal bind-tools 
 ```
 
 # learnings
