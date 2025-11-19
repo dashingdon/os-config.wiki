@@ -1035,7 +1035,7 @@ Make sure to reboot before cleaning any kernels.
 
 #
 
-# add custom repository
+# custom repository
 
 - https://gpo.zugaina.org/
 - guru khoverlay tatsh-overlay zGentoo
@@ -1044,7 +1044,13 @@ Make sure to reboot before cleaning any kernels.
 - `sudo emerge --ask dev-vcs/git app-eselect/eselect-repository`
 - check `sudo ls /var/db/repos/guru/`
 
-# add custom repository (from git)
+## fix repo sync issue
+
+- `sudo eselect repository list -i`
+- `sudo eselect repository remove 181` # repo number
+- `sudo eselect repository enable 181` # can also use for fish. Example {$zGentoo}
+
+## add custom repository (from git)
 
 ```
 sudo eselect repository add <repo_name> git <url.git>
