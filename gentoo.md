@@ -1216,6 +1216,12 @@ src_install() {
 - eclean-dist -dp
 - sudo emerge --depclean
 
+# touchpad
+- `sudo emerge -pav x11-misc/libinput-gestures dev-libs/libinput x11-drivers/xf86-input-libinput`
+
+## sources
+- https://github.com/KIRAN-KUMAR-K3/i3wm-touchpad.conf
+
 # hyprland / waybar
 
 ## packages
