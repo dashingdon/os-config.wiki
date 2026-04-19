@@ -890,6 +890,16 @@ grub-mkconfig -o /boot/grub/grub.cfg
 - https://gist.github.com/andrewward2001/bfe2f296d6486d2d4892c6de5587db1b
 - https://forums.gentoo.org/viewtopic-t-1172044-start-0.html
 
+# nvidia drivers
+
+  - update make.conf with video cards support. ensure opengl and vulkan use flags are enabled
+  - ensure `sudo gpasswd -a sadmin video`
+  - check available video cards `lspci -k | grep -i vga`
+  - test the card `sudo glxinfo | grep direct` should return `direct rendering: yes` 
+    - if glxinfo is not available, install `mesa-progs`
+    - install `nvtop`
+    - check `nvidia-smi`
+
 # packages
 
 ```
@@ -955,9 +965,45 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
 - `/etc/portage/package.accept_keywords`
 - create `nano 99-global`
-- ```
+  ```
    app-editors/micro ~amd64
    app-shells/zoxide ~amd64
+  ```
+- `/etc/portage/make.conf`
+  ```
+    # These settings were set by the catalyst build script that automatically
+    # built this stage.
+    # Please consult /usr/share/portage/config/make.conf.example for a more
+    # detailed example.
+
+    ACCEPT_LICENSE="*"
+    ACCEPT_KEYWORDS="~amd64"
+
+    COMMON_FLAGS="-march=native -O2 -pipe"
+    CFLAGS="${COMMON_FLAGS}"
+    CXXFLAGS="${COMMON_FLAGS}"
+    FCFLAGS="${COMMON_FLAGS}"
+    FFLAGS="${COMMON_FLAGS}"
+
+    # NOTE: This stage was built with the bindist USE flag enabled
+
+    # This sets the language of build output to English.
+    # Please keep this setting intact when reporting bugs.
+    LC_MESSAGES=C.UTF-8
+
+    GENTOO_MIRRORS="https://gentoo.osuosl.org/"
+
+    MAKEOPTS="-j16 -l17"
+
+    # check nvidia section
+    VIDEO_CARDS="intel nvidia"
+
+    GRUB_PLATFORMS="efi-64"
+
+    # include `opengl vulkan` for nvidia drivers
+    USE="dist-kernel opengl vulkan -ipv6 crypt ssl crypto_openssl"
+
+    #FEATURES="buildpkg"
   ```
 
 - disable wallet
