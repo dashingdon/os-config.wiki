@@ -8,17 +8,18 @@ With the Live image downloaded, reach out for your USB drive and use a tool such
 eclean-kernel -n 1
 Next, plug the USB drive into your PC and restart. Be sure to configure the BIOS and set the bootable medium to the highest boot priority. Once the system boots, this is what you will see on the screen. The first option comes pre-selected. So hit ENTER.
 
-![image](https://github.com/user-attachments/assets/34b54ebf-120f-4705-931b-773209b5cdf6)
 <img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/0c5225a6-dbf3-4231-a73b-2ca120242b7a" />
 
 
 Thereafter, you’ll get a barrage of boot messages on your screen.
 
-![image](https://github.com/user-attachments/assets/b90c02ae-3d5c-468f-8667-8fe6bc0abff9)
+<img width="797" height="600" alt="image" src="https://github.com/user-attachments/assets/986e0930-13e6-4b62-a737-1f21db59fccd" />
+
 
 Finally, the Live GUI screen will come into view.
 
-![image](https://github.com/user-attachments/assets/80d924fb-4388-4183-bf3f-993eeda695dc)
+<img width="792" height="605" alt="image" src="https://github.com/user-attachments/assets/2848229e-04e6-443e-beec-3faf12435a1f" />
+
 
 ## 2. Configure Networking in Gentoo
 
@@ -36,7 +37,8 @@ To check the IP address, we will run the command:
 
 From the output, you can see that the active interface (enp0s3) has obtained the IP 192.168.2.110 with a /24 CIDR.
 
-![image](https://github.com/user-attachments/assets/6e97b672-31aa-4982-b179-a1a1d6ef4c83)
+<img width="795" height="362" alt="image" src="https://github.com/user-attachments/assets/dc46ce58-c649-45f3-8c35-e895c88a4b2a" />
+
 
 You can check for internet connectivity using the ping command as follows.
 
@@ -44,7 +46,8 @@ You can check for internet connectivity using the ping command as follows.
 
 From the output, you can see that we get a positive reply from Google’s DNS.
 
-![image](https://github.com/user-attachments/assets/3fa829dc-0c0d-4940-90e4-bc3bcd5b51af)
+<img width="795" height="327" alt="image" src="https://github.com/user-attachments/assets/da81d4db-50e3-41e4-bcd1-b8f4e10188cd" />
+
 
 ## 3. Create Disk Partitions and Filesystems
 
@@ -54,7 +57,8 @@ The next step is to configure disk partitions and file systems. You can view the
 
 From the output, we have a system with a hard disk of 42.83GB.
 
-![image](https://github.com/user-attachments/assets/82a727dd-afa6-448f-9e44-c00b93dee4e0)
+<img width="678" height="340" alt="image" src="https://github.com/user-attachments/assets/9aaabc88-a45b-47bf-8001-267fe0e24cc6" />
+
 
 You can configure your hard drive with either MBR for BIOS (Legacy Boot) configuration or GPT for UEFI.
 
@@ -74,7 +78,8 @@ To create the boot partition, type 'n' for the new partition. Then type 'p' to s
 
 Next, specify the disk size by prepending it with a (+) sign followed by the numeric size followed by 'G' for Gigabytes. You will get a confirmation that a new Linux partition has been created with the disk size specified.
 
-![image](https://github.com/user-attachments/assets/6b4856b6-44ed-4375-a14e-5a5200280857)
+<img width="799" height="257" alt="image" src="https://github.com/user-attachments/assets/e75ab165-ff4a-45cb-9dd4-495118581e9b" />
+
 
 ### Create Swap Space
 
@@ -84,17 +89,20 @@ Since the partition type created is of type ‘Linux‘, press 't' to change thi
 
 NOTE: You can view all the partition types by typing 'L'.
 
-![image](https://github.com/user-attachments/assets/e6c47863-1f36-445b-b81e-5e467b7db35a)
+<img width="788" height="343" alt="image" src="https://github.com/user-attachments/assets/42b598d2-33c7-4196-8fb2-12c15a310fbe" />
+
 
 ### Create Root Partition
 
 For the root partition, specify the partition number as '3' or simply press ENTER to accept the default number (3), define the disk size (in this case +37G), and hit ENTER.
 
-![image](https://github.com/user-attachments/assets/cf17b257-1631-41be-8d62-9b78d5202c8b)
+<img width="798" height="250" alt="image" src="https://github.com/user-attachments/assets/b4b0bbe6-72d9-4221-89f0-d57776b1d3ae" />
+
 
 To view the partitions created, type 'p' and press ENTER. If you are satisfied with the partitions made, type 'w' and hit ENTER to save the disk partitions permanently.
 
-![image](https://github.com/user-attachments/assets/eea00f16-c235-4c9c-b51f-652792a5f70d)
+<img width="797" height="424" alt="image" src="https://github.com/user-attachments/assets/20e3b0d4-d792-4a5d-bdca-0519d069c877" />
+
 
 After the partitions are created, the next step is to format them into the appropriate filesystems.
 
@@ -104,7 +112,8 @@ For the /boot partition, we will format it as an EXT4 filesystem.
 
 `mkfs.ext4 /dev/sda1`
 
-![image](https://github.com/user-attachments/assets/8536730e-d9f0-497b-a84a-29b9df0c04c6)
+<img width="637" height="220" alt="image" src="https://github.com/user-attachments/assets/249a0359-1775-4a22-a2f0-d69b2a95fe53" />
+
 
 To set up the swap partition, use the mkswap command as shown.
 
@@ -114,13 +123,15 @@ Then activate it using the swapon command.
 
 `swapon /dev/sda2`
 
-![image](https://github.com/user-attachments/assets/42a3a272-929e-4744-a65f-18b87f090610)
+<img width="609" height="137" alt="image" src="https://github.com/user-attachments/assets/2239b432-e55a-4980-a2ad-d2e816b3a5cd" />
+
 
 Lastly, format the root partition as an EXT4 filesystem.
 
 `mkfs.ext4 /dev/sda3`
 
-![image](https://github.com/user-attachments/assets/f32071ec-0fd8-4c2c-aceb-bce9a998d491)
+<img width="706" height="231" alt="image" src="https://github.com/user-attachments/assets/d4c4c1c6-37fc-43fb-8dc2-81a9592a711a" />
+
 
 ## 4. Mount the Root Partition
 
@@ -135,7 +146,8 @@ mount /dev/sda3 /mnt/gentoo
 mount /dev/nvme0n1p3 /mnt/gentoo
 ```
 
-![image](https://github.com/user-attachments/assets/47d245ad-a925-41c6-88d5-67b9734bedb5)
+<img width="593" height="140" alt="image" src="https://github.com/user-attachments/assets/d03a1867-89fe-4d3e-b2b2-c6b0defcd9d9" />
+
 
 ## 5. Configure Date and Time
 
@@ -149,7 +161,8 @@ If the date displayed is more than a few minutes off than what is expected, upda
 
 The command will rectify any existing time skew found. When you run the command again, you will notice that the time skew will be about 0.01 of a second which is a very slim difference that is not likely to impact any system processes or operations.
 
-![image](https://github.com/user-attachments/assets/acf31c1f-8fe0-4f05-87ec-7cfebf68a064)
+<img width="797" height="445" alt="image" src="https://github.com/user-attachments/assets/f7c39379-ece9-46da-900c-2d9126410521" />
+
 
 ## 6. Download and Extract Gentoo Stage 3 Tarball File
 
@@ -169,43 +182,53 @@ Run the command below to navigate to the Gentoo Mirror list
 
 Select your preferred Country mirror, and hit ENTER.
 
-![image](https://github.com/user-attachments/assets/fe7f2611-e218-446d-8746-aef215a0505f)
+<img width="798" height="468" alt="image" src="https://github.com/user-attachments/assets/14d7856b-8ffb-4da1-9e10-abb633d3d241" />
+
 
 Next, navigate to the ‘Releases‘ section.
 
-![image](https://github.com/user-attachments/assets/35d6671a-be63-43c9-9092-096a6d6b2d1a)
+<img width="796" height="394" alt="image" src="https://github.com/user-attachments/assets/53f95e41-fe33-4113-9c91-1b2e944d9b36" />
+
 
 Select the ‘amd64’ architecture option.
 
-![image](https://github.com/user-attachments/assets/25f273d7-c120-4dd1-9fa8-3022f7ec2f7c)
+<img width="712" height="414" alt="image" src="https://github.com/user-attachments/assets/4c5615fb-0c61-466a-8104-7770cb266a09" />
+
 
 Next, select the `autobuilds` option.
 
-![image](https://github.com/user-attachments/assets/f5c50aa1-11a5-4953-91a0-d0e7d6946f81)
+<img width="800" height="303" alt="image" src="https://github.com/user-attachments/assets/5cfae107-1abc-4537-a6a6-58ed10c109e8" />
+
 
 Next, select the stage3 desktop systemd option since we are running a GUI system.
 
-![image](https://github.com/user-attachments/assets/c2934cb0-13d1-4895-a5f7-897041b3026a)
+<img width="798" height="461" alt="image" src="https://github.com/user-attachments/assets/cea7b0f2-144f-4b11-ab70-7cd72b15b8cf" />
+
 
 Navigate to the stage3 tarball file and hit ENTER to download it.
 
-![image](https://github.com/user-attachments/assets/6b00cd7e-592c-4a5d-860b-76674236499c)
+<img width="798" height="466" alt="image" src="https://github.com/user-attachments/assets/a8e08488-cefd-4309-9633-cac3b84cbb00" />
+
 
 Choose the ‘Save’ option on the pop-up dialogue that appears.
 
-![image](https://github.com/user-attachments/assets/904dfa5f-f2c4-4dd3-94e5-3f1f1b149114)
+<img width="798" height="475" alt="image" src="https://github.com/user-attachments/assets/bbe485c8-2ceb-4229-afcb-da5dcdde8eb7" />
+
 
 Confirm the name of the file and press ENTER.
 
-![image](https://github.com/user-attachments/assets/babf965d-3812-4b1a-84a5-f8e4994613e7)
+<img width="797" height="254" alt="image" src="https://github.com/user-attachments/assets/afa58fec-aa51-408b-8c93-00e91d944165" />
+
 
 The download will start and a progress bar will indicate the download progress. This might take a while depending on the internet speed.
 
-![image](https://github.com/user-attachments/assets/df2c9fa3-148b-45a9-815e-128bb1fae37f)
+<img width="806" height="410" alt="image" src="https://github.com/user-attachments/assets/462d7365-e024-44e6-827d-0d13dd41fdb2" />
+
 
 Once the download completes, select `Yes` to exit from the Gentoo Mirrors command-line interface.
 
-![image](https://github.com/user-attachments/assets/e6440787-9e03-439d-b018-6e73f97fe957)
+<img width="798" height="374" alt="image" src="https://github.com/user-attachments/assets/43dddbb0-6ced-496e-8b46-0768f68c1cb0" />
+
 
 Finally, unpack the downloaded stage tarball file to the system.
 
@@ -213,7 +236,8 @@ Finally, unpack the downloaded stage tarball file to the system.
 
 Once extracted, you will see additional system directories as shown.
 
-![image](https://github.com/user-attachments/assets/1edfcf25-eed3-44ad-8bde-c7c046b0a51a)
+<img width="794" height="161" alt="image" src="https://github.com/user-attachments/assets/4f146e14-5d6b-4f0d-933f-b491524cf2c7" />
+
 
 ## 7. Configure Gentoo Installation
 
@@ -227,7 +251,8 @@ The CFLAGS and CXXFLAGS variables define the optimization flags for GCC, C, and 
 
 These are already defined as shown below.
 
-![image](https://github.com/user-attachments/assets/7ff3bc56-fe4a-4391-95fc-69090a8ecb55)
+<img width="623" height="450" alt="image" src="https://github.com/user-attachments/assets/3aa60272-2d99-4cc5-bf22-ab72bb67b62c" />
+
 
 For maximum performance, you need to optimize these flags for each application separately.
 
@@ -243,7 +268,8 @@ On your screen, you should see the following text user interface.
 
 For now, the default values will work just fine so we won’t make any changes. For optimizations, check out the [Gentoo GCC documentation](https://wiki.gentoo.org/wiki/GCC_optimization) Wiki.
 
-![image](https://github.com/user-attachments/assets/16805de9-c505-4c28-aec8-5469dd6c1b6e)
+<img width="805" height="486" alt="image" src="https://github.com/user-attachments/assets/b614f7e0-2575-4038-a0d3-53aeb7e656b9" />
+
 
 Scroll up and down using the arrow keys and hit ENTER on your preferred mirror.
 
@@ -300,7 +326,8 @@ mount --make-slave /mnt/gentoo/run
 
 The --make-rslave flag is required for systemd support later in the installation.
 
-![image](https://github.com/user-attachments/assets/f24b8986-7a4f-461b-abaa-20086c496508)
+<img width="794" height="308" alt="image" src="https://github.com/user-attachments/assets/b06ada59-8934-415c-92e3-e7b2d26d8c2b" />
+
 
 Some distributions make /dev/shm a symbolic link to /run/shm/ which, after entering the new environment, becomes invalid. Therefore we need to make /dev/shm/ a proper tmpfs beforehand as shown.
 
@@ -329,7 +356,8 @@ source /etc/profile
 export PS1="(chroot) ${PS1}"
 ```
 
-![image](https://github.com/user-attachments/assets/b06edadc-93b2-477d-ba69-c449f40e058c)
+<img width="730" height="200" alt="image" src="https://github.com/user-attachments/assets/bd004dcf-b657-4559-8b85-0c8a442e7f6a" />
+
 
 With the new environment in place, the next step is to mount the correct partition for the bootloader. For the BIOS/Legacy system that we created, we will mount the first partition, `/dev/sda1` to the `/boot` mount point.
 
@@ -346,7 +374,8 @@ To do so, invoke the emerge-webrsync command as shown.
 
 `emerge-webrsync`
 
-![image](https://github.com/user-attachments/assets/2a750882-2913-4b03-8f37-273ce74c4fa1)
+<img width="799" height="298" alt="image" src="https://github.com/user-attachments/assets/c288fe81-58a0-453c-a52c-32e2340d7fc4" />
+
 
 The command fetches the latest snapshot from one of Gentoo’s mirrors and installs it on your system. The snapshot is usually released on a daily basis from Gentoo. If there’s a need to update the repository, you can do so using the command:
 
@@ -364,7 +393,8 @@ To list news items, run the command:
 
 `eselect news list`
 
-![image](https://github.com/user-attachments/assets/bbe79e7c-67b0-4e3d-9480-5c6a1d65b7be)
+<img width="795" height="172" alt="image" src="https://github.com/user-attachments/assets/891459a9-c6bf-417e-834e-e9b23c56001e" />
+
 
 To read the news items, run:
 
@@ -386,7 +416,8 @@ To get a list of available profiles, run the command:
 
 `eselect profile list`
 
-![image](https://github.com/user-attachments/assets/2a0ecc0d-309b-4073-a2f5-78a5dc5478c7)
+<img width="799" height="245" alt="image" src="https://github.com/user-attachments/assets/9744c84c-e722-4a0f-be81-c767a8063535" />
+
 
 Once you’ve viewed the available profiles for the amd64 architecture, select the preferred option as shown. In our case, we will select the profile for the KDE systemd as shown.
 
@@ -509,13 +540,15 @@ Once completed you can list the kernel installed as shown.
 
 `eselect kernel list`
 
-![image](https://github.com/user-attachments/assets/5cae5b29-ba6a-4725-a758-ca859accff2d)
+<img width="798" height="101" alt="image" src="https://github.com/user-attachments/assets/23338a5e-b6c2-4844-9fd4-13ff3888bfdc" />
+
 
 To set the kernel as the active one, run the following command. This also creates a symbolic link in the `/usr/src/linux` directory.
 
 `eselect kernel set 1`
 
-![image](https://github.com/user-attachments/assets/4b7d9980-45a6-430d-ab17-62381754cad6)
+<img width="798" height="119" alt="image" src="https://github.com/user-attachments/assets/7faa7976-4c73-4ed3-ad35-a399ca8d1b3a" />
+
 
 </details>
 
@@ -672,7 +705,8 @@ Then reboot the system.
 
 Upon rebooting, you will find the following GRUB menu. Hit ENTER to continue.
 
-![image](https://github.com/user-attachments/assets/9b190af5-6700-40e0-8b5b-72397e797331)
+<img width="642" height="480" alt="image" src="https://github.com/user-attachments/assets/eaed9ed9-8ad3-43c4-b1ec-6c63eaa60fd6" />
+
 
 ## 27. Create user account
 
