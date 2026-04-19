@@ -9,6 +9,8 @@ eclean-kernel -n 1
 Next, plug the USB drive into your PC and restart. Be sure to configure the BIOS and set the bootable medium to the highest boot priority. Once the system boots, this is what you will see on the screen. The first option comes pre-selected. So hit ENTER.
 
 ![image](https://github.com/user-attachments/assets/34b54ebf-120f-4705-931b-773209b5cdf6)
+<img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/0c5225a6-dbf3-4231-a73b-2ca120242b7a" />
+
 
 Thereafter, you’ll get a barrage of boot messages on your screen.
 
