@@ -1011,39 +1011,47 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   ```
 - `/etc/portage/make.conf`
   ```
-    # These settings were set by the catalyst build script that automatically
-    # built this stage.
-    # Please consult /usr/share/portage/config/make.conf.example for a more
-    # detailed example.
+  # These settings were set by the catalyst build script that automatically
+  # built this stage.
+  # Please consult /usr/share/portage/config/make.conf.example for a more
+  # detailed example.
 
-    ACCEPT_LICENSE="*"
-    ACCEPT_KEYWORDS="~amd64"
+  ACCEPT_LICENSE="*"
+  ACCEPT_KEYWORDS="~amd64"
 
-    COMMON_FLAGS="-march=native -O2 -pipe"
-    CFLAGS="${COMMON_FLAGS}"
-    CXXFLAGS="${COMMON_FLAGS}"
-    FCFLAGS="${COMMON_FLAGS}"
-    FFLAGS="${COMMON_FLAGS}"
+  COMMON_FLAGS="-march=native -O2 -pipe"
+  CFLAGS="${COMMON_FLAGS}"
+  CXXFLAGS="${COMMON_FLAGS}"
+  FCFLAGS="${COMMON_FLAGS}"
+  FFLAGS="${COMMON_FLAGS}"
 
-    # NOTE: This stage was built with the bindist USE flag enabled
+  # NOTE: This stage was built with the bindist USE flag enabled
 
-    # This sets the language of build output to English.
-    # Please keep this setting intact when reporting bugs.
-    LC_MESSAGES=C.UTF-8
+  # This sets the language of build output to English.
+  # Please keep this setting intact when reporting bugs.
+  LANG=C.UTF-8
 
-    GENTOO_MIRRORS="https://gentoo.osuosl.org/"
+  LC_MESSAGES=en_US.UTF-8
 
-    MAKEOPTS="-j16 -l17"
+  FEATURES="parallel-fetch"
 
-    # check nvidia section
-    VIDEO_CARDS="intel nvidia"
+  MAKEOPTS="-j16 -l17"
 
-    GRUB_PLATFORMS="efi-64"
+  GRUB_PLATFORMS="efi-64"
 
-    # include `opengl vulkan` for nvidia drivers
-    USE="dist-kernel opengl vulkan -ipv6 crypt ssl crypto_openssl"
+  VIDEO_CARDS="intel nvidia"
 
-    #FEATURES="buildpkg"
+  USE="X wayland dist-kernel opengl vulkan vaapi udev alsa acl crypt ssl crypto_openssl -ipv6 -kde -gnome"
+
+  GENTOO_MIRRORS="https://gentoo.osuosl.org/ \
+  		  https://mirror.leaseweb.com/gentoo/ \
+		  https://mirrors.mit.edu/gentoo-distfile/ "
+
+  # emerge app-portage/cpuid2cpuflags
+  # cpuid2cpuflags
+  CPU_FLAGS_X86="aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3 vpclmulqdq"
+
+  # INPUT_DEVICES="libinput"
   ```
 
 - disable wallet
@@ -1065,7 +1073,35 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
   - `/etc/portage/package.use/package.use`
     `  # use flags. use one file
-app-misc/fastfetch ddcutil`
+  ```
+  sys-kernel/installkernel dracut grub systemd-boot
+  sys-kernel/gentoo-kernel initramfs
+  sys-boot/grub mount
+  net-liba/gnutls tools
+  sys-devel/gcc graphite
+  sys-apps/systemd boot
+  media-plugins/alsa-plugins pulseaudio
+  media-video/wireplumber system-service
+  media-video/pipewire v4l system-service sound-server pipewire-alsa extra ffmpeg libcamera bluetooth
+  media-libs/freetype harfbuzz
+  gui-libs/gtk4-layer-shell vala introspection
+  gui-libs/gtk-layer-shell introspection
+  gui-apps/waybar network tray wifi pipewire pulseaudio
+  dev-libs/libdbusmenu gtk3
+  gnome-extra/nm-applet appindicator
+  net-wireless/blueman network pulseaudio
+  media-fonts/nerdfonts meslo monospace firacode noto jetbrainsmono
+  media-video/mpv pulseaudio pipewire sixel
+  www-client/vivaldi proprietary-codecs widevine
+  dev-libs/libxmlb introspection
+  media-video/ffmpeg chromium opus -sdl
+  x11-terms/kitty verify-sig wayland x
+  media-libs/libshumate vala
+  sys-apps/fwupd nvme synaptics uefi gnutls
+  x11-libs/libdrm video_cards_amdgpu
+  media-libs/libva glx
+  app-misc/fastfetch ddcutil
+  ```
 
 - exclude from @world and not to remove when performing --depclean
   - `sudo emerge --deselect www-client/chromium`
