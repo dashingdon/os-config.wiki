@@ -935,7 +935,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
     - if glxinfo is not available, install `mesa-progs`
     - install `nvtop`
     - check `nvidia-smi`
-    - `sudo emerge -pavuDUN nvidia-drivers`
+    - `sudo emerge -v sys-firmware/intel-microcode media-libs/libva-intel-media-driver nvidia-drivers mesa prime-run app-portage/cpuid2cpuflags`
     - `sudo emerge @preserved-rebuild`
     - `sudo emerge @module-rebuild`
     - `sudo dracut --force`
