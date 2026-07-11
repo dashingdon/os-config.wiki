@@ -1100,6 +1100,10 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   sys-apps/fwupd nvme synaptics uefi gnutls
   x11-libs/libdrm video_cards_amdgpu
   media-libs/libva glx
+  media-gfx/flameshot imgur
+  media-fonts/redhat otf variable
+  sys-libs/zlib minizip
+  x11-drivers/nvidia-drivers powerd persistenced
   app-misc/fastfetch ddcutil
   ```
 
@@ -1108,6 +1112,60 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   - `mkdir -p /etc/portage/sets`
   - `echo "www-client/chromium" >> /etc/portage/sets/manual-protected`
   - `echo "@manual-protected" >> /var/lib/portage/world_sets`
+
+- `/etc/modprobe.d/nvidia.conf`
+  ```
+  # NVIDIA drivers options
+  # See /usr/share/doc/nvidia-drivers-*/README.txt* for more information.
+
+  # nvidia-drivers and nouveau / nova cannot be used at same time.
+  # Comment out the following lines if you wish to allow either.
+  blacklist nouveau
+  blacklist nova_core
+
+  # This is a new feature targeting wayland+HDR that not all wayland
+  # compositors can handle properly yet, this disables it by default
+  # for now. Feel free to re-enable if it works fine for you as it may
+  # provide a performance gain when using HDR.
+  # https://forums.developer.nvidia.com/t/365381
+  # https://forums.developer.nvidia.com/t/371356
+  options nvidia-drm color_pipeline=0
+
+  # By default, NVIDIA will handle the console/tty display and allow
+  # overriding DRM devices such as simpledrm. May or may not cause
+  # issues like being unable to display/switch tty properly or resume
+  # from sleep with *some* setups. Try disabling by uncommenting if
+  # need to troubleshoot issues, and re-enable if unrelated.
+
+  # after changing nvidia.conf, always run
+  # sudo genkernel --install initramfs
+  # sudo grub-mkconfig -o /boot/grub/grub.cfg
+  
+  options nvidia-drm fbdev=0
+
+  # Suspend options. Notifiers=1 implies NVreg_PreserveVideoMemoryAllocations=1
+  # which is needed to avoid issues when resuming from suspend esp. on wayland
+  # (former systemd suspend services are not needed with kernel notifiers).
+  options nvidia \
+        NVreg_UseKernelSuspendNotifiers=1 \
+	NVreg_TemporaryFilePath=/var/tmp
+
+  # !!! Security Warning !!!
+  # Do not change the DeviceFile options unless you know what you are doing.
+  # Only add trusted users to the 'video' group, these users may be able to
+  # crash, compromise, or irreparably damage the machine.
+  options nvidia \
+	NVreg_DeviceFileGID=27 \
+	NVreg_DeviceFileMode=432 \
+	NVreg_DeviceFileUID=0 \
+	NVreg_ModifyDeviceFiles=1
+
+  # Should be no need to touch anything below.
+  alias char-major-195 nvidia
+  alias /dev/nvidiactl char-major-195
+  remove nvidia modprobe -r --ignore-remove nvidia-drm nvidia-modeset nvidia-uvm nvidia
+
+  ```
 
 </details>
 
