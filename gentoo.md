@@ -997,6 +997,40 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
 #
 
+# fwupd - linux firmware updates
+
+  ```
+	# 1. Install fwupd
+	sudo emerge -pav sys-apps/fwupd
+
+	# 2. Enable and start the service
+	sudo systemctl enable --now fwupd.service
+
+	# 3. Verify the daemon is running
+	systemctl status fwupd.service
+
+	# 4. Download the latest LVFS metadata
+	sudo fwupdmgr refresh --force
+
+	# 5. List all supported devices
+	fwupdmgr get-devices
+
+	# 6. Check for available firmware updates
+	fwupdmgr get-updates
+
+	# 7. Install all available updates
+	sudo fwupdmgr update
+
+	# 8. Reboot if prompted
+	sudo reboot
+
+	# 9. Verify firmware versions after reboot
+	fwupdmgr get-devices
+
+	# 10. View update history (optional)
+	fwupdmgr get-history
+  ```
+
 # config files
 
 <details>
