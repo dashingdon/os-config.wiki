@@ -874,7 +874,7 @@ lsblk
 ## grub install
 
 ```
-emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
+#emerge --ask --verbose sys-boot/grub sys-boot/uefi-mkconfig
 
 # for sda drive
 grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
@@ -883,11 +883,11 @@ grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=gentoo
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=gentoo
 
 grub-mkconfig -o /boot/grub/grub.cfg
-uefi-mkconfig
-bootctl update
+#uefi-mkconfig
+#bootctl update
 
 # enable service
-systemctl enable kernel-bootcfg-boot-successful
+#systemctl enable kernel-bootcfg-boot-successful
 ```
 
 OR
@@ -925,6 +925,94 @@ grub-mkconfig -o /boot/grub/grub.cfg
 - https://www.unixmen.com/a-beginners-guide-to-install-gentoo/
 - https://gist.github.com/andrewward2001/bfe2f296d6486d2d4892c6de5587db1b
 - https://forums.gentoo.org/viewtopic-t-1172044-start-0.html
+
+# installed packages
+
+<details>
+<summary>gentoo packages</summary>
+  - `grep -vE '^(#|@|$)' /var/lib/portage/world | sort > using-world-file.txt`
+
+  ```
+  sudo emerge -pav \
+      app-admin/eclean-kernel \
+      app-admin/sudo \
+      app-crypt/gnupg \
+      app-editors/micro \
+      app-eselect/eselect-repository \
+      app-misc/brightnessctl \
+      app-misc/fastfetch \
+      app-portage/cpuid2cpuflags \
+      app-portage/eix \
+      app-portage/gentoolkit \
+      app-shells/fish \
+      app-shells/fzf \
+      app-text/evince \
+      app-text/tree \
+      dev-libs/libinput \
+      dev-util/github-cli \
+      dev-util/rocm-smi \
+      dev-vcs/git \
+      gnome-extra/nm-applet \
+      lxde-base/lxappearance \
+      media-gfx/flameshot \
+      media-libs/libva-intel-media-driver \
+      media-libs/mesa \
+      media-sound/alsa-utils \
+      media-sound/pasystray \
+      media-video/ffmpeg \
+      media-video/mpv \
+      media-video/pipewire \
+      media-video/vlc \
+      net-dns/bind-tools \
+      net-misc/chrony \
+      net-misc/dhcpcd \
+      net-misc/networkmanager \
+      net-misc/yt-dlp \
+      net-wireless/blueman \
+      sys-apps/dmidecode \
+      sys-apps/fwupd \
+      sys-apps/lsd \
+      sys-apps/plocate \
+      sys-auth/rtkit \
+      sys-boot/grub \
+      sys-firmware/intel-microcode \
+      sys-firmware/sof-firmware \
+      sys-fs/duf \
+      sys-fs/genfstab \
+      sys-kernel/genkernel \
+      sys-kernel/gentoo-kernel-bin \
+      sys-kernel/linux-firmware \
+      sys-power/powertop \
+      sys-process/btop \
+      sys-process/cronie \
+      sys-process/nvtop \
+      www-client/firefox-bin \
+      www-client/vivaldi \
+      x11-apps/mesa-progs \
+      x11-apps/xev \
+      x11-apps/xprop \
+      x11-base/xorg-server \
+      x11-drivers/nvidia-drivers \
+      x11-drivers/xf86-input-libinput \
+      x11-misc/i3status \
+      x11-misc/libinput-gestures \
+      x11-misc/nitrogen \
+      x11-misc/picom \
+      x11-misc/prime-run \
+      x11-misc/rofi \
+      x11-misc/sddm \
+      x11-misc/silent-sddm-theme \
+      x11-misc/xclip \
+      x11-terms/kitty \
+      x11-terms/xterm \
+      x11-themes/gentoo10-backgrounds \
+      x11-themes/gnome-backgrounds \
+      x11-themes/verne-backgrounds \
+      x11-wm/i3
+  
+  ```
+
+</details>
 
 # nvidia drivers
 
