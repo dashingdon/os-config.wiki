@@ -929,6 +929,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 # nvidia drivers
 
   - update make.conf with video cards support. ensure opengl and vulkan use flags are enabled
+    `VIDEO_CARDS=“intel nvidia”`
   - ensure `sudo gpasswd -a sadmin video`
   - check available video cards `lspci -k | grep -i vga`
   - test the card `sudo glxinfo | grep direct` should return `direct rendering: yes` 
@@ -936,10 +937,31 @@ grub-mkconfig -o /boot/grub/grub.cfg
     - install `nvtop`
     - check `nvidia-smi`
     - `sudo emerge -v sys-firmware/intel-microcode media-libs/libva-intel-media-driver nvidia-drivers mesa prime-run app-portage/cpuid2cpuflags`
-    - `sudo emerge @preserved-rebuild`
-    - `sudo emerge @module-rebuild`
-    - `sudo dracut --force`
+	- after each nvidia-driver update
 
+	  ```
+	  sudo emerge @preserved-rebuild
+	  sudo emerge @module-rebuild
+	  sudo dracut --regenerate-all --force
+	  ```
+	  
+  - only after changing nvidia.conf `sudo genkernel --install initramfs`
+  - `sudo grub-mkconfig -o /boot/grub/grub.cfg`
+
+## sleep issues (for NVIDIA GeForce RTX 3080 Mobile / Max-Q 8GB/16GB [Discrete])
+  - create `10-nvidia.conf` in folders
+    - `/etc/systemd/system/systemd-hibernate.service.d/`
+    - `/etc/systemd/system/systemd-suspend.service.d/`
+    - with content
+
+      ```
+	  [Service]
+	  Environment="SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=false"
+      ```
+      
+  - `/etc/modprobe.d/nvidia.conf`
+	- uncomment `options nvidia-drm fbdev=0
+	`	        
 # packages
 
 ```
@@ -1000,36 +1022,36 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 # fwupd - linux firmware updates
 
   ```
-	# 1. Install fwupd
-	sudo emerge -pav sys-apps/fwupd
+  # 1. Install fwupd
+  sudo emerge -pav sys-apps/fwupd
 
-	# 2. Enable and start the service
-	sudo systemctl enable --now fwupd.service
+  # 2. Enable and start the service
+  sudo systemctl enable --now fwupd.service
 
-	# 3. Verify the daemon is running
-	systemctl status fwupd.service
+  # 3. Verify the daemon is running
+  systemctl status fwupd.service
 
-	# 4. Download the latest LVFS metadata
-	sudo fwupdmgr refresh --force
+  # 4. Download the latest LVFS metadata
+  sudo fwupdmgr refresh --force
 
-	# 5. List all supported devices
-	fwupdmgr get-devices
+  # 5. List all supported devices
+  fwupdmgr get-devices
 
-	# 6. Check for available firmware updates
-	fwupdmgr get-updates
+  # 6. Check for available firmware updates
+  fwupdmgr get-updates
 
-	# 7. Install all available updates
-	sudo fwupdmgr update
+  # 7. Install all available updates
+  sudo fwupdmgr update
 
-	# 8. Reboot if prompted
-	sudo reboot
+  # 8. Reboot if prompted
+  sudo reboot
 
-	# 9. Verify firmware versions after reboot
-	fwupdmgr get-devices
+  # 9. Verify firmware versions after reboot
+  fwupdmgr get-devices
 
-	# 10. View update history (optional)
-	fwupdmgr get-history
-  ```
+  # 10. View update history (optional)
+  fwupdmgr get-history
+ ```
 
 # config files
 
@@ -1039,11 +1061,14 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
 - `/etc/portage/package.accept_keywords`
 - create `nano 99-global`
+
   ```
    app-editors/micro ~amd64
    app-shells/zoxide ~amd64
   ```
+  
 - `/etc/portage/make.conf`
+
   ```
   # These settings were set by the catalyst build script that automatically
   # built this stage.
@@ -1098,15 +1123,18 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
 - polkit rule
   - `/etc/polkit-1/rules.d`
+  
     ```
     polkit.addAdminRule(function(action, subject){
     return ["unix-group:wheel"];
     });
     ```
+    
 - package.use
 
   - `/etc/portage/package.use/package.use`
     `  # use flags. use one file
+    
   ```
   sys-kernel/installkernel dracut grub systemd-boot
   sys-kernel/gentoo-kernel initramfs
@@ -1148,6 +1176,7 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   - `echo "@manual-protected" >> /var/lib/portage/world_sets`
 
 - `/etc/modprobe.d/nvidia.conf`
+
   ```
   # NVIDIA drivers options
   # See /usr/share/doc/nvidia-drivers-*/README.txt* for more information.
@@ -1214,21 +1243,27 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 - copy `current kernel` config file to the root(or any other) folder
   - `sudo cp /usr/src/linux/.config $(uname -r).config`
 - Delete previous symlink and Set symlink to new kernel sources
+
   ```
   sudo rm /usr/src/linux
   sudo ln -sf /usr/src/linux-latest-gentoo /usr/src/linux
   ```
+  
 - Adjusting the .config file for the new kernel
+
   ```
   cd /usr/src/linux
   sudo cp ~/current-gentoo-x86_64.config .config
   ```
+  
 - mount boot partition `sudo mount /dev/sda1 /boot`
 - compile kernel
   - using genkernel
+
   ```
     sudo genkernel all
   ```
+  
   - Manually
     - cleanup new kernel configuration as older configuration will be used for new kernel compilation `sudo make mrproper`
     - use old config with by using `sudo make olddefconfig` You can use `sudo make menuconfig` for manual configuration or upgrading from much older kernel
