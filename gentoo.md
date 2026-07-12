@@ -1281,15 +1281,13 @@ sudo emaint sync -r repo_name
 - `sudo emerge -av sys-firmware/alsa-firmware sys-auth/rtkit media-video/wireplumber media-video/pipewire sys-firmware/sof-firmware`
 - services
   ```
-  systemctl --user disable --now pulseaudio.socket pulseaudio.service
-  systemctl --user enable --now pipewire-pulse.socket wireplumber.service
-  systemctl --user enable --now pipewire.service
-  systemctl --user enable pipewire-pulse.service
-  systemctl --user enable wireplumber.service
-  systemctl enable rtkit-daemon
+  sudo emerge -pav rtkit	
+  systemctl --user enable --now pipewire.service pipewire-pulse.service wireplumber.service
   systemctl --user start pipewire.service pipewire-pulse.service wireplumber.service 
-  usermod -aG pipewire larry
-  usermod -rG audio larry
+  systemctl status rtkit-daemo
+  usermod -aG pipewire sadmin
+  usermod -rG audio sadmin
+  gpasswd -a $USER audio  
   ```
 - Delete corrupt settings: If the settings of WirePlumber are corrupted it is possible to delete all user settings. [Stop](https://wiki.archlinux.org/title/Stop) the wireplumber.service [user unit](https://wiki.archlinux.org/title/User_unit), delete the settings with `rm -r ~/.local/state/wireplumber` Then, you can [start](https://wiki.archlinux.org/title/Start) the wireplumber.service [user unit](https://wiki.archlinux.org/title/User_unit) back. [source](https://wiki.archlinux.org/title/WirePlumber)
 
