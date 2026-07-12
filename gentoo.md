@@ -931,6 +931,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 <details>
 <summary>gentoo packages</summary>
   - `grep -vE '^(#|@|$)' /var/lib/portage/world | sort > using-world-file.txt`
+  - fish shell function `w2e`
 
   ```
   sudo emerge -pav \
