@@ -1224,11 +1224,12 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
   ```
 
-- ` ~/.config/libinput-gestures.conf`
+- gestures
   
   - `emerge -pav x11-misc/libinput-gestures`
   - `systemctl --user status libinput-gestures`
-  
+  - ` ~/.config/libinput-gestures.conf`
+
   ```
   #gesture swipe up 3  i3-msg focus output left
   #gesture swipe down 3 i3-msg focus output right
