@@ -1224,6 +1224,19 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
 
   ```
 
+- ` ~/.config/libinput-gestures.conf`
+  
+  - `emerge -pav x11-misc/libinput-gestures`
+  - `systemctl --user status libinput-gestures`
+  
+  ```
+  #gesture swipe up 3  i3-msg focus output left
+  #gesture swipe down 3 i3-msg focus output right
+  gesture swipe left 3    i3-msg workspace next
+  gesture swipe right 3  i3-msg workspace prev
+
+  ```
+
 - disable wallet
 
   - `/home/sadmin/.config/kwalletrc`
