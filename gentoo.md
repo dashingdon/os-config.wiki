@@ -1202,6 +1202,28 @@ emerge --ask conf-update cfg-update xxdiff gnutls app-crypt/gnupg \
   # INPUT_DEVICES="libinput"
   ```
 
+- `/etc/X11/xorg.conf.d/90-touchpad.conf`
+  ```
+  Section "InputClass"
+        Identifier "touchpad"
+        MatchDevicePath "/dev/input/event*"
+		MatchIsTouchpad "on"
+        Driver "libinput"
+        #Driver "synaptics"
+
+        Option "Tapping" "true"
+        Option "NaturalScrolling" "True"
+        Option "TapButtonMap" "left middle right"
+
+        Option "ThreeFingerSwipeLeft" "edge:left"
+        Option "ThreeFingerSwipeRight" "edge:right"
+        Option "AccelProfile" "adaptive"
+        Option "AccelSpeed" "1"  # Adjust as needed (range is typically -1 to 1)
+        Option "Speed" "1.0"       # Adjust this value for overall speed        
+  EndSection
+
+  ```
+
 - disable wallet
 
   - `/home/sadmin/.config/kwalletrc`
