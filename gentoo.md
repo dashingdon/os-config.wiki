@@ -929,91 +929,114 @@ grub-mkconfig -o /boot/grub/grub.cfg
 # installed packages
 
 <details>
-<summary>gentoo packages</summary>
+  <summary>gentoo packages</summary>
+
   - `grep -vE '^(#|@|$)' /var/lib/portage/world | sort > using-world-file.txt`
   - fish shell function `w2e`
 
   ```
   sudo emerge -pav \
-      app-admin/eclean-kernel \
-      app-admin/sudo \
-      app-crypt/gnupg \
-      app-editors/micro \
-      app-eselect/eselect-repository \
-      app-misc/brightnessctl \
-      app-misc/fastfetch \
-      app-portage/cpuid2cpuflags \
-      app-portage/eix \
-      app-portage/gentoolkit \
-      app-shells/fish \
-      app-shells/fzf \
-      app-text/evince \
-      app-text/tree \
-      dev-libs/libinput \
-      dev-util/github-cli \
-      dev-util/rocm-smi \
-      dev-vcs/git \
-      gnome-extra/nm-applet \
-      lxde-base/lxappearance \
-      media-gfx/flameshot \
-      media-libs/libva-intel-media-driver \
-      media-libs/mesa \
-      media-sound/alsa-utils \
-      media-sound/pasystray \
-      media-video/ffmpeg \
-      media-video/mpv \
-      media-video/pipewire \
-      media-video/vlc \
-      net-dns/bind-tools \
-      net-misc/chrony \
-      net-misc/dhcpcd \
-      net-misc/networkmanager \
-      net-misc/yt-dlp \
-      net-wireless/blueman \
-      sys-apps/dmidecode \
-      sys-apps/fwupd \
-      sys-apps/lsd \
-      sys-apps/plocate \
-      sys-auth/rtkit \
-      sys-boot/grub \
-      sys-firmware/intel-microcode \
-      sys-firmware/sof-firmware \
-      sys-fs/duf \
-      sys-fs/genfstab \
-      sys-kernel/genkernel \
-      sys-kernel/gentoo-kernel-bin \
-      sys-kernel/linux-firmware \
-      sys-power/powertop \
-      sys-process/btop \
-      sys-process/cronie \
-      sys-process/nvtop \
-      www-client/firefox-bin \
-      www-client/vivaldi \
-      x11-apps/mesa-progs \
-      x11-apps/xev \
-      x11-apps/xprop \
-      x11-base/xorg-server \
-      x11-drivers/nvidia-drivers \
-      x11-drivers/xf86-input-libinput \
-      x11-misc/i3status \
-      x11-misc/libinput-gestures \
-      x11-misc/nitrogen \
-      x11-misc/picom \
-      x11-misc/prime-run \
-      x11-misc/rofi \
-      x11-misc/sddm \
-      x11-misc/silent-sddm-theme \
-      x11-misc/xclip \
-      x11-terms/kitty \
-      x11-terms/xterm \
-      x11-themes/gentoo10-backgrounds \
-      x11-themes/gnome-backgrounds \
-      x11-themes/verne-backgrounds \
-      x11-wm/i3
-  
+    app-admin/eclean-kernel \
+    app-admin/sudo \
+    app-crypt/gnupg \
+    app-editors/micro \
+    app-editors/nano \
+    app-editors/vscode \
+    app-eselect/eselect-repository \
+    app-laptop/thinkfan \
+    app-misc/brightnessctl \
+    app-misc/colordiff \
+    app-misc/fastfetch \
+    app-misc/nwg-look \
+    app-portage/cpuid2cpuflags \
+    app-portage/eix \
+    app-portage/gentoolkit \
+    app-shells/fish \
+    app-shells/fzf \
+    app-text/evince \
+    app-text/tree \
+    dev-libs/libinput \
+    dev-util/github-cli \
+    dev-util/rocm-smi \
+    dev-vcs/git \
+    gnome-extra/nm-applet \
+    gui-apps/hyprpaper \
+    gui-apps/waybar \
+    gui-apps/wl-clipboard \
+    gui-apps/wofi \
+    gui-wm/hyprland \
+    lxde-base/lxappearance \
+    media-fonts/lohit-devanagari \
+    media-fonts/lohit-marathi \
+    media-gfx/chafa \
+    media-gfx/flameshot \
+    media-libs/libva-intel-media-driver \
+    media-libs/mesa \
+    media-sound/alsa-utils \
+    media-sound/pasystray \
+    media-video/ffmpeg \
+    media-video/mpv \
+    media-video/pipewire \
+    media-video/vlc \
+    net-misc/chrony \
+    net-misc/dhcpcd \
+    net-misc/networkmanager \
+    net-misc/yt-dlp \
+    net-wireless/blueman \
+    sys-apps/dmidecode \
+    sys-apps/fwupd \
+    sys-apps/inxi \
+    sys-apps/lm-sensors \
+    sys-apps/lsd \
+    sys-apps/plocate \
+    sys-auth/rtkit \
+    sys-boot/grub \
+    sys-firmware/intel-microcode \
+    sys-firmware/sof-firmware \
+    sys-fs/duf \
+    sys-fs/genfstab \
+    sys-fs/ncdu \
+    sys-kernel/genkernel \
+    sys-kernel/gentoo-kernel-bin \
+    sys-kernel/linux-firmware \
+    sys-power/powertop \
+    sys-process/btop \
+    sys-process/cronie \
+    sys-process/nvtop \
+    www-client/firefox-bin \
+    www-client/google-chrome \
+    www-client/lynx \
+    www-client/vivaldi \
+    x11-apps/mesa-progs \
+    x11-apps/xclipboard \
+    x11-apps/xdpyinfo \
+    x11-apps/xev \
+    x11-apps/xprop \
+    x11-apps/xrandr \
+    x11-base/xorg-server \
+    x11-drivers/nvidia-drivers \
+    x11-drivers/xf86-input-libinput \
+    x11-misc/i3status \
+    x11-misc/libinput-gestures \
+    x11-misc/nitrogen \
+    x11-misc/pcmanfm \
+    x11-misc/picom \
+    x11-misc/prime-run \
+    x11-misc/rofi \
+    x11-misc/sddm \
+    x11-misc/silent-sddm-theme \
+    x11-misc/xclip \
+    x11-terms/kitty \
+    x11-terms/xterm \
+    x11-themes/gentoo10-backgrounds \
+    x11-themes/gnome-backgrounds \
+    x11-themes/verne-backgrounds \
+    x11-wm/i3
+    
   ```
 
 </details>
+
 
 # nvidia drivers
 
