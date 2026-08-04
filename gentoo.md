@@ -933,6 +933,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
   - `grep -vE '^(#|@|$)' /var/lib/portage/world | sort > using-world-file.txt`
   - fish shell function `w2e`
+  - use `w2e > ~/documents/latest.txt`
 
   ```
   sudo emerge -pav \
@@ -1032,11 +1033,12 @@ grub-mkconfig -o /boot/grub/grub.cfg
     x11-themes/gnome-backgrounds \
     x11-themes/verne-backgrounds \
     x11-wm/i3
-    
+
   ```
 
 </details>
 
+#
 
 # nvidia drivers
 
